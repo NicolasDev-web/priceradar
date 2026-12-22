@@ -39,8 +39,8 @@ class Empreendimento(BaseModel):
     area_m2: float
     preco_m2: float
     # Campos Fase 2 — valor padrão None para compatibilidade com Fase 1
-    preco_m2_mrv: float | None = None
-    variacao_mrv_pct: float | None = None
+    preco_m2_ref: float | None = None
+    variacao_ref_pct: float | None = None
     quartos: int | None
     banheiros: int | None
     vagas: int | None
@@ -236,7 +236,7 @@ class BuscaResponse(BaseModel):
     preco_m2_mediana: float = 0.0
     preco_m2_min: float
     preco_m2_max: float
-    preco_m2_mrv: float | None = None
+    preco_m2_ref: float | None = None
     empreendimentos: list[Empreendimento]
     tempo_coleta_segundos: float
     do_cache: bool = False
@@ -293,7 +293,7 @@ class ExportRequest(BaseModel):
     empreendimentos: list[Empreendimento]
     # Contexto da busca, para o cabeçalho e a aba CONFIG da planilha. Tudo
     # opcional: cliente antigo que não manda continua exportando.
-    preco_m2_mrv: float | None = None
+    preco_m2_ref: float | None = None
     preco_min: float | None = None
     preco_max: float | None = None
     quartos: int | None = None

@@ -30,17 +30,17 @@ const MAX_LINHAS = 6
 
 /**
  * Paleta categórica validada (scripts do dataviz) contra a superfície
- * `mrv-surface` (#0D1F17): todas com contraste >= 3:1 e separáveis por
- * daltônicos entre vizinhas. Fica de fora o verde escuro da marca, que some
- * no fundo verde do app, e o laranja MRV puro, reservado à linha "Ref. MRV".
+ * `brand-surface` (#121726): todas com contraste >= 3:1 e separáveis por
+ * daltônicos entre vizinhas. Fica de fora a cor primária da interface, que
+ * some no fundo escuro do app.
  */
 const CORES = ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#9085e9']
 
-// Mesmos valores dos tokens mrv-* (tailwind.config.ts): o Recharts recebe cor
+// Mesmos valores dos tokens brand-* (tailwind.config.ts): o Recharts recebe cor
 // como string SVG, não classe do Tailwind.
-const COR_GRADE = '#1A3D2C'
-const COR_EIXO = '#6B9E88'
-const COR_SUPERFICIE = '#0D1F17'
+const COR_GRADE = '#2A334D'
+const COR_EIXO = '#8A93AD'
+const COR_SUPERFICIE = '#121726'
 
 function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
@@ -58,21 +58,21 @@ function TooltipBairros({ active, payload, series }: PropsTooltip) {
   if (!active || !payload?.length) return null
   const linha = payload[0].payload
   return (
-    <div className="rounded-panel border border-mrv-border bg-mrv-surface-2 px-3 py-2 text-[11px] text-mrv-text shadow-card">
-      <div className="mb-1.5 text-mrv-text-muted">{String(linha.semana_descricao)}</div>
+    <div className="rounded-panel border border-brand-border bg-brand-surface-2 px-3 py-2 text-[11px] text-brand-text shadow-card">
+      <div className="mb-1.5 text-brand-text-muted">{String(linha.semana_descricao)}</div>
       {series.map((s, i) => {
         const valor = linha[`t${i}`]
         if (typeof valor !== 'number') return null
         const fraco = linha[`fraco${i}`] === true
         const total = Number(linha[`n${i}`])
         return (
-          <div key={s.bairro} className="border-t border-mrv-border/60 py-1.5 first:border-0 first:pt-0">
+          <div key={s.bairro} className="border-t border-brand-border/60 py-1.5 first:border-0 first:pt-0">
             <div className="flex items-center gap-2">
               <span className="inline-block h-2 w-2 rounded-full" style={{ background: s.cor }} />
               <span className="min-w-0 flex-1 truncate font-medium">{s.bairro}</span>
               <span className="font-data">{formatarMoeda(valor)}/m²</span>
             </div>
-            <div className={`pl-4 text-[10px] ${fraco ? 'text-amber-300/90' : 'text-mrv-text-muted'}`}>
+            <div className={`pl-4 text-[10px] ${fraco ? 'text-amber-300/90' : 'text-brand-text-muted'}`}>
               {pluralAnuncios(total)} usado{total === 1 ? '' : 's'} neste ponto
               {fraco ? ' · poucos anúncios, o valor pode oscilar mais' : ''}
             </div>
@@ -159,9 +159,9 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
 
   if (carregando && !dados) {
     return (
-      <div className="bg-mrv-surface border border-mrv-border rounded-panel p-6 mb-5 animate-pulse">
-        <div className="h-2.5 bg-mrv-surface-2/80 rounded w-1/3 mb-6" />
-        <div className="h-36 bg-mrv-surface-2/40 rounded-card" />
+      <div className="bg-brand-surface border border-brand-border rounded-panel p-6 mb-5 animate-pulse">
+        <div className="h-2.5 bg-brand-surface-2/80 rounded w-1/3 mb-6" />
+        <div className="h-36 bg-brand-surface-2/40 rounded-card" />
       </div>
     )
   }
@@ -186,11 +186,11 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
 
   const titulo = (
     <div className="mb-4">
-      <h2 className="text-sm font-semibold text-mrv-text">
+      <h2 className="text-sm font-semibold text-brand-text">
         Preço por m² ao longo do tempo — bairros de {cidade}
         {quartos ? ` · ${quartos} quartos` : ''}
       </h2>
-      <p className="mt-1 max-w-3xl text-[11px] leading-relaxed text-mrv-text-muted">
+      <p className="mt-1 max-w-3xl text-[11px] leading-relaxed text-brand-text-muted">
         Compare os bairros semana a semana. Linha subindo significa anúncios mais caros por m²;
         linha descendo, anúncios mais baratos.
       </p>
@@ -199,9 +199,9 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
 
   if (dados.periodos.length < 2) {
     return (
-      <div className="bg-mrv-surface border border-mrv-border rounded-panel p-6 mb-5">
+      <div className="bg-brand-surface border border-brand-border rounded-panel p-6 mb-5">
         {titulo}
-        <p className="text-xs text-mrv-text-muted leading-relaxed">
+        <p className="text-xs text-brand-text-muted leading-relaxed">
           {dados.periodos.length === 0
             ? 'Ainda não há histórico de bairros para esta cidade.'
             : 'Por enquanto só há uma semana de histórico.'}{' '}
@@ -215,7 +215,7 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
   const semHistorico = series.filter(s => s.total === 0).map(s => s.bairro)
 
   return (
-    <div className="bg-mrv-surface border border-mrv-border rounded-panel p-6 mb-5">
+    <div className="bg-brand-surface border border-brand-border rounded-panel p-6 mb-5">
       {titulo}
 
       <div className="flex flex-wrap gap-1.5 mb-4" role="group" aria-label="Bairros exibidos">
@@ -233,8 +233,8 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
               title={bloqueado ? `No máximo ${MAX_LINHAS} bairros por vez` : `${pluralAnuncios(o.total)} diferentes em todas as semanas — cada ponto do gráfico usa só os da semana`}
               className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[11px] transition-colors ${
                 ativo
-                  ? 'border-mrv-border-bright bg-mrv-surface-2 text-mrv-text'
-                  : 'border-mrv-border text-mrv-text-dim hover:text-mrv-text-muted disabled:opacity-40 disabled:cursor-not-allowed'
+                  ? 'border-brand-border-bright bg-brand-surface-2 text-brand-text'
+                  : 'border-brand-border text-brand-text-dim hover:text-brand-text-muted disabled:opacity-40 disabled:cursor-not-allowed'
               }`}
             >
               <span
@@ -243,7 +243,7 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
               />
               {o.bairro}
               {/* Total do histórico, não do ponto: o tooltip mostra o da semana. */}
-              <span className="text-mrv-text-dim">· {o.total} no histórico</span>
+              <span className="text-brand-text-dim">· {o.total} no histórico</span>
             </button>
           )
         })}
@@ -314,7 +314,7 @@ export function EvolucaoBairrosChart({ cidade, quartos, bairros }: Props) {
         </LineChart>
       </ResponsiveContainer>
 
-      <p className="mt-2 max-w-4xl text-[10px] text-mrv-text-dim leading-relaxed">
+      <p className="mt-2 max-w-4xl text-[10px] text-brand-text-dim leading-relaxed">
         Cada ponto usa o preço médio por m² dos anúncios encontrados naquela semana. Marcador vazado:
         menos de {dados.min_amostra} anúncios, o valor pode mudar bastante com a entrada de novos
         imóveis. A linha tracejada passa por esses pontos e também liga semanas em que o bairro

@@ -44,20 +44,20 @@ export function HistoricoPanel({ isOpen, cidade, onReabrir, onFechar }: Props) {
 
   return (
     <div
-      className={`fixed inset-y-0 right-0 w-full max-w-sm bg-mrv-surface border-l border-mrv-border z-40 flex flex-col shadow-[−4px_0_32px_rgba(0,0,0,0.5)] ${
+      className={`fixed inset-y-0 right-0 w-full max-w-sm bg-brand-surface border-l border-brand-border z-40 flex flex-col shadow-[−4px_0_32px_rgba(0,0,0,0.5)] ${
         isOpen ? 'motion-safe:animate-drawer-in' : 'motion-safe:animate-drawer-out'
       }`}
     >
       {/* Header */}
-      <div className="flex items-center justify-between px-5 py-4 border-b border-mrv-border">
-        <div className="flex items-center gap-2 text-mrv-text">
-          <Clock size={14} className="text-mrv-text-muted" />
+      <div className="flex items-center justify-between px-5 py-4 border-b border-brand-border">
+        <div className="flex items-center gap-2 text-brand-text">
+          <Clock size={14} className="text-brand-text-muted" />
           <h2 className="font-bold text-sm tracking-tight">Histórico de buscas</h2>
         </div>
         <button
           type="button"
           onClick={onFechar}
-          className="text-mrv-text-dim hover:text-mrv-text transition-colors p-1 rounded hover:bg-mrv-surface-2"
+          className="text-brand-text-dim hover:text-brand-text transition-colors p-1 rounded hover:bg-brand-surface-2"
         >
           <X size={16} />
         </button>
@@ -66,14 +66,14 @@ export function HistoricoPanel({ isOpen, cidade, onReabrir, onFechar }: Props) {
       <div className="flex-1 overflow-y-auto p-4 space-y-2">
         {carregando ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="rounded-card p-4 bg-mrv-surface-2/60 border border-mrv-border animate-pulse">
-              <div className="h-2.5 bg-mrv-border rounded w-2/3 mb-2" />
-              <div className="h-3 bg-mrv-border/70 rounded w-1/2 mb-1.5" />
-              <div className="h-2 bg-mrv-border/50 rounded w-1/3" />
+            <div key={i} className="rounded-card p-4 bg-brand-surface-2/60 border border-brand-border animate-pulse">
+              <div className="h-2.5 bg-brand-border rounded w-2/3 mb-2" />
+              <div className="h-3 bg-brand-border/70 rounded w-1/2 mb-1.5" />
+              <div className="h-2 bg-brand-border/50 rounded w-1/3" />
             </div>
           ))
         ) : buscas.length === 0 ? (
-          <div className="text-center py-16 text-mrv-text-muted">
+          <div className="text-center py-16 text-brand-text-muted">
             <Clock size={28} className="mx-auto mb-3 opacity-25" />
             <p className="text-sm">Nenhuma busca registrada.</p>
           </div>
@@ -81,19 +81,19 @@ export function HistoricoPanel({ isOpen, cidade, onReabrir, onFechar }: Props) {
           buscas.map(b => (
             <div
               key={b.id}
-              className="rounded-card border border-mrv-border bg-mrv-base/60 p-4 hover:border-mrv-surface-2 hover:bg-mrv-surface-2/30 transition-all"
+              className="rounded-card border border-brand-border bg-brand-base/60 p-4 hover:border-brand-surface-2 hover:bg-brand-surface-2/30 transition-all"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] text-mrv-text-dim mb-1 tracking-wide">{formatarData(b.criado_em)}</p>
-                  <p className="text-sm font-semibold text-mrv-text truncate leading-snug">
+                  <p className="text-[10px] text-brand-text-dim mb-1 tracking-wide">{formatarData(b.criado_em)}</p>
+                  <p className="text-sm font-semibold text-brand-text truncate leading-snug">
                     {formatarMoeda(b.preco_min)} – {formatarMoeda(b.preco_max)}
                     {b.quartos ? ` · ${b.quartos}q` : ''}
                   </p>
-                  <div className="flex items-center gap-3 mt-1.5 text-[11px] text-mrv-text-muted">
+                  <div className="flex items-center gap-3 mt-1.5 text-[11px] text-brand-text-muted">
                     <span>{b.total_encontrado} resultados</span>
                     {b.preco_m2_medio > 0 && (
-                      <span className="text-mrv-orange font-semibold font-data">
+                      <span className="text-brand-accent font-semibold font-data">
                         {formatarMoeda(b.preco_m2_medio)}/m²
                       </span>
                     )}
@@ -103,7 +103,7 @@ export function HistoricoPanel({ isOpen, cidade, onReabrir, onFechar }: Props) {
                   <button
                     type="button"
                     onClick={() => onReabrir(b)}
-                    className="text-mrv-text-muted hover:text-mrv-orange transition-colors"
+                    className="text-brand-text-muted hover:text-brand-accent transition-colors"
                     title="Reabrir busca"
                   >
                     <ChevronRight size={15} />
@@ -111,7 +111,7 @@ export function HistoricoPanel({ isOpen, cidade, onReabrir, onFechar }: Props) {
                   <button
                     type="button"
                     onClick={() => handleDeletar(b.id)}
-                    className="text-mrv-text-dim hover:text-red-400 transition-colors"
+                    className="text-brand-text-dim hover:text-red-400 transition-colors"
                     title="Excluir"
                   >
                     <Trash2 size={13} />

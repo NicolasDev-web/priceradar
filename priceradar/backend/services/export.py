@@ -9,7 +9,7 @@ rodadas de protótipo):
     MESMO PREDIO / MESMO LOCAL / MESMO NOME  um grupo por linha, um nível de
               prova por aba (ver services/agrupamento)
     ANUNCIOS  base: um anúncio por linha, tabela do Excel, rola como planilha comum
-    CONFIG    únicas células editáveis: faixa (±10%) e referencial MRV
+    CONFIG    únicas células editáveis: faixa (±10%) e preço de referência
 
 Regras que os protótipos ensinaram, e que não devem voltar:
 - Abas de dados (ANUNCIOS, BAIRROS) começam em A1, com grade visível e só o
@@ -21,7 +21,7 @@ Regras que os protótipos ensinaram, e que não devem voltar:
   coluna estreita virou ###.
 - Posição acima/abaixo sempre com símbolo (▲ ● ▼), nunca só cor.
 - Cor de exceção vem de formatação condicional ligada à CONFIG: mudar a faixa
-  ou o referencial MRV recalcula a planilha inteira sem reexportar.
+  ou o preço de referência recalcula a planilha inteira sem reexportar.
 - Comparação contra a MÉDIA (±10%), a mesma regra dos cards do app. A planilha
   não pode discordar da tela.
 """
@@ -46,27 +46,27 @@ from services.agrupamento import agrupar
 
 logger = logging.getLogger(__name__)
 
-# ── Paleta oficial MRV (Território de marca, pp. 38-39) ─────────────────────
-VERDE_ESCURO = "00683F"   # Pantone 7728 C — cabeçalhos e títulos
-VERDE = "079D56"          # Pantone 7725 C — abaixo da média, gráfico
-AMARELO = "FFB719"        # Pantone 137 C — borda das células editáveis
-LARANJA = "FF8822"        # Pantone 1575 C
+# ── Paleta da planilha ──────────────────────────────────────────────────────
+PRIMARIA = "1E2A5E"       # cabeçalhos e títulos
+VERDE = "16A34A"          # abaixo da média
+AMARELO = "EAB308"        # borda das células editáveis
+LARANJA = "F97316"
 BRANCO = "FFFFFF"
 # Tons claros das mesmas cores, para o fundo das exceções: com a cor cheia o
 # texto perde contraste e a tabela vira um bloco colorido.
-VERDE_CLARO, AMARELO_CLARO, LARANJA_CLARO = "E6F4EC", "FFF4D6", "FFE9D6"
-LARANJA_TXT = "A34A00"
+VERDE_CLARO, AMARELO_CLARO, LARANJA_CLARO = "E7F6EC", "FEF9C3", "FFEDD5"
+LARANJA_TXT = "9A3412"
 TXT, SUB = "333333", "767676"
 INPUT_FUNDO, INPUT_TXT = "FFF8E1", "1F4E79"
 
 FONTE = "Arial"
-F_TITULO = Font(name=FONTE, size=16, bold=True, color=VERDE_ESCURO)
+F_TITULO = Font(name=FONTE, size=16, bold=True, color=PRIMARIA)
 F_SUB = Font(name=FONTE, size=10, color=SUB)
-F_SECAO = Font(name=FONTE, size=11, bold=True, color=VERDE_ESCURO)
+F_SECAO = Font(name=FONTE, size=11, bold=True, color=PRIMARIA)
 F_TXT = Font(name=FONTE, size=10, color=TXT)
 F_FORTE = Font(name=FONTE, size=11, bold=True, color=TXT)
 F_CAB = Font(name=FONTE, size=10, bold=True, color=BRANCO)
-F_LINK = Font(name=FONTE, size=10, color=VERDE, underline="single")
+F_LINK = Font(name=FONTE, size=10, color=PRIMARIA, underline="single")
 
 FINO = Side(style="thin", color="D9D9D9")
 B_BAIXO = Border(bottom=FINO)
@@ -103,7 +103,7 @@ COLUNAS = [
     ("Empreendimento", 36, None, ESQ), ("Prédio", 30, None, ESQ), ("Vínculo", 13, None, ESQ), ("Bairro", 18, None, ESQ), ("Construtora", 17, None, ESQ),
     ("Portal", 15, None, ESQ), ("Quartos", 10, "0", DIR), ("Banheiros", 11, "0", DIR), ("Vagas", 9, "0", DIR),
     ("Área", 11, FMT_M2, DIR), ("Preço", 17, FMT_RS, DIR), ("Preço/m²", 19, FMT_RS_M2, DIR),
-    ("vs. média", 13, FMT_PCT, DIR), ("Posição", 16, None, ESQ), ("vs. MRV", 12, FMT_PCT, DIR),
+    ("vs. média", 13, FMT_PCT, DIR), ("Posição", 16, None, ESQ), ("vs. ref.", 12, FMT_PCT, DIR),
     ("Anúncio", 11, None, ESQ), ("Foto", 11, None, ESQ), ("Coletado em", 14, "dd/mm/yyyy", DIR),
     ("Latitude", 14, "0.00000", DIR), ("Longitude", 14, "0.00000", DIR), ("Precisão do local", 20, None, ESQ),
     ("Título do anúncio", 50, None, ESQ),
@@ -142,7 +142,7 @@ def _pagina(ws, titulo: str, subtitulo: str, larguras: dict[str, float], voltar:
 def _cabecalho(ws, linha: int, colunas: list[tuple[str, str, Alignment]]) -> None:
     for letra, texto, al in colunas:
         c = ws[f"{letra}{linha}"]
-        c.value, c.font, c.fill = texto, F_CAB, _fill(VERDE_ESCURO)
+        c.value, c.font, c.fill = texto, F_CAB, _fill(PRIMARIA)
         c.alignment = Alignment(horizontal=al.horizontal, vertical="center", wrap_text=True,
                                 indent=1 if al.horizontal == "left" else 0)
     ws.row_dimensions[linha].height = 30
@@ -208,13 +208,13 @@ def gerar_excel(
     Gera o workbook e devolve os bytes.
 
     `contexto` (opcional) descreve a busca: cidade, preco_min, preco_max,
-    quartos, banheiros, bairros, tipo_edificacao, preco_m2_mrv, fontes.
+    quartos, banheiros, bairros, tipo_edificacao, preco_m2_ref, fontes.
     Sem ele a planilha sai completa, só com o cabeçalho mais genérico.
     `preco_m2_medio` fica na assinatura por compatibilidade; a média é
     recalculada por fórmula para acompanhar edições na base.
     """
     ctx = dict(contexto or {})
-    ref_mrv = ctx.get("preco_m2_mrv") or next((e.preco_m2_mrv for e in empreendimentos if e.preco_m2_mrv), None)
+    preco_ref = ctx.get("preco_m2_ref") or next((e.preco_m2_ref for e in empreendimentos if e.preco_m2_ref), None)
     cidade = ctx.get("cidade") or (empreendimentos[0].cidade.title() if empreendimentos else "")
     coleta = max((e.data_coleta for e in empreendimentos if e.data_coleta), default=datetime.now())
     busca = _descrever_busca(ctx)
@@ -248,9 +248,9 @@ def gerar_excel(
          "Anúncio dentro desta faixa em torno da média conta como 'na média'. Padrão do PriceRadar: 10%.", "FAIXA",
          DataValidation(type="decimal", operator="between", formula1="0", formula2="0.5",
                         showErrorMessage=True, error="Use um valor entre 0% e 50%.")),
-        ("Referencial MRV (R$/m²)", ref_mrv, FMT_RS_M2,
-         "Preço/m² da MRV na praça, vindo do PriceRadar." if ref_mrv else
-         "Sem referencial cadastrado para esta cidade. Digite aqui para ver a comparação com a MRV.", "REF_MRV",
+        ("Preço de referência (R$/m²)", preco_ref, FMT_RS_M2,
+         "Preço/m² de referência na praça, vindo do PriceRadar." if preco_ref else
+         "Sem referencial cadastrado para esta cidade. Digite aqui para ver a comparação.", "REF_PRECO",
          DataValidation(type="decimal", operator="greaterThan", formula1="0", allow_blank=True,
                         showErrorMessage=True, error="O referencial precisa ser maior que zero.")),
     ]
@@ -297,7 +297,7 @@ def gerar_excel(
             "Preço/m²": f"={COL['Preço']}{r}/{COL['Área']}{r}",
             "vs. média": f"={pm2}{r}/MEDIA-1",
             "Posição": f'=IF({vm}{r}<-FAIXA,"▼ Abaixo",IF({vm}{r}>FAIXA,"▲ Acima","● Na média"))',
-            "vs. MRV": f'=IF(REF_MRV>0,{pm2}{r}/REF_MRV-1,"")',
+            "vs. ref.": f'=IF(REF_PRECO>0,{pm2}{r}/REF_PRECO-1,"")',
             "Anúncio": "Abrir" if e.url_anuncio else "",
             "Foto": "Ver foto" if e.fotos else "",
             "Coletado em": e.data_coleta,
@@ -328,7 +328,7 @@ def gerar_excel(
     vs = f"${COL['vs. média']}{p1}"
     alvo = f"{COL['Preço/m²']}{p1}:{COL['Posição']}{pn}"
     base.conditional_formatting.add(alvo, FormulaRule(formula=[f"{vs}<-FAIXA"], fill=_fill(VERDE_CLARO),
-                                                      font=Font(bold=True, color=VERDE_ESCURO)))
+                                                      font=Font(bold=True, color=PRIMARIA)))
     base.conditional_formatting.add(alvo, FormulaRule(formula=[f"{vs}>FAIXA"], fill=_fill(LARANJA_CLARO),
                                                       font=Font(bold=True, color=LARANJA_TXT)))
     base.conditional_formatting.add(alvo, FormulaRule(formula=[f"AND({vs}>=-FAIXA,{vs}<=FAIXA)"],
@@ -346,21 +346,21 @@ def gerar_excel(
         bai.column_dimensions[letra].width = larg
     _impressao(bai)
     _cabecalho(bai, 1, [("A", "Bairro", ESQ), ("B", "Anúncios", DIR), ("C", "Preço/m² médio", DIR),
-                        ("D", "vs. média", DIR), ("E", "Posição", ESQ), ("F", "vs. MRV", DIR), ("G", "Área média", DIR)])
+                        ("D", "vs. média", DIR), ("E", "Posição", ESQ), ("F", "vs. ref.", DIR), ("G", "Área média", DIR)])
     b1, bn = 2, max(2, 1 + len(bairros))
     for r, b in enumerate(bairros, start=b1):
         linha = [("A", b, None, ESQ), ("B", f"=COUNTIF({rng('Bairro')},A{r})", "0", DIR),
                  ("C", f"=AVERAGEIF({rng('Bairro')},A{r},{rng('Preço/m²')})", FMT_RS_M2, DIR),
                  ("D", f"=C{r}/MEDIA-1", FMT_PCT, DIR),
                  ("E", f'=IF(D{r}<-FAIXA,"▼ Abaixo",IF(D{r}>FAIXA,"▲ Acima","● Na média"))', None, ESQ),
-                 ("F", f'=IF(REF_MRV>0,C{r}/REF_MRV-1,"")', FMT_PCT, DIR),
+                 ("F", f'=IF(REF_PRECO>0,C{r}/REF_PRECO-1,"")', FMT_PCT, DIR),
                  ("G", f"=AVERAGEIF({rng('Bairro')},A{r},{rng('Área')})", FMT_M2, DIR)]
         for letra, v, fmt, al in linha:
             c = bai[f"{letra}{r}"]
             c.value, c.font, c.alignment = v, F_TXT, al
             if fmt:
                 c.number_format = fmt
-    for regra, cf, ct in (("$D2<-FAIXA", VERDE_CLARO, VERDE_ESCURO), ("$D2>FAIXA", LARANJA_CLARO, LARANJA_TXT)):
+    for regra, cf, ct in (("$D2<-FAIXA", VERDE_CLARO, PRIMARIA), ("$D2>FAIXA", LARANJA_CLARO, LARANJA_TXT)):
         bai.conditional_formatting.add(f"C2:E{bn}", FormulaRule(formula=[regra], fill=_fill(cf),
                                                                 font=Font(bold=True, color=ct)))
     tb = Table(displayName="tblBairros", ref=f"A1:G{bn}")
@@ -376,7 +376,7 @@ def gerar_excel(
     cols_emp = [("A", "Prédio", 32, ESQ), ("B", "Endereço", 30, ESQ), ("C", "Bairro", 18, ESQ),
                 ("D", "Anúncios", 11, DIR), ("E", "Prováveis", 11, DIR), ("F", "Unidades", 11, DIR),
                 ("G", "Preço/m² mediano", 19, DIR), ("H", "Preço/m² médio", 19, DIR), ("I", "vs. média", 12, DIR),
-                ("J", "Posição", 15, ESQ), ("K", "vs. MRV", 11, DIR), ("L", "Área", 14, ESQ),
+                ("J", "Posição", 15, ESQ), ("K", "vs. ref.", 11, DIR), ("L", "Área", 14, ESQ),
                 ("M", "Portais", 22, ESQ), ("N", "Agrupado por", 24, ESQ)]
     conf = f'{rng("Vínculo")},"{VINCULO_CONFIRMADO}"'
     for k_aba, (nivel, aba, explicacao) in enumerate(ABAS_NIVEL):
@@ -402,7 +402,7 @@ def gerar_excel(
                 ("H", f"=AVERAGEIFS({rng('Preço/m²')},{rng('Prédio')},A{r},{conf})", FMT_RS_M2),
                 ("I", f"=H{r}/MEDIA-1", FMT_PCT),
                 ("J", f'=IF(I{r}<-FAIXA,"▼ Abaixo",IF(I{r}>FAIXA,"▲ Acima","● Na média"))', None),
-                ("K", f'=IF(REF_MRV>0,H{r}/REF_MRV-1,"")', FMT_PCT),
+                ("K", f'=IF(REF_PRECO>0,H{r}/REF_PRECO-1,"")', FMT_PCT),
                 ("L", area, None),
                 ("M", ", ".join(PORTAL_LABEL.get(x, x) for x in g["portais"]), None),
                 ("N", " + ".join(_ROTULO_SINAL.get(x, x) for x in g["sinais"]), None),
@@ -414,7 +414,7 @@ def gerar_excel(
                     c.number_format = fmt
         if not ordem:
             emp_ws["A2"], emp_ws["A2"].font = "Nenhum grupo deste tipo nesta busca.", F_SUB
-        for regra, cf, ct in (("$I2<-FAIXA", VERDE_CLARO, VERDE_ESCURO), ("$I2>FAIXA", LARANJA_CLARO, LARANJA_TXT)):
+        for regra, cf, ct in (("$I2<-FAIXA", VERDE_CLARO, PRIMARIA), ("$I2>FAIXA", LARANJA_CLARO, LARANJA_TXT)):
             emp_ws.conditional_formatting.add(f"H2:J{en}", FormulaRule(formula=[regra], fill=_fill(cf),
                                                                        font=Font(bold=True, color=ct)))
         te = Table(displayName=f"tblGrupos{k_aba + 1}", ref=f"A1:N{en}")
@@ -440,9 +440,9 @@ def gerar_excel(
          "Referência das cores (▲ ● ▼), a mesma dos cards do PriceRadar."),
         ("Preço/m² mediano", "=MEDIAN(PRECO_M2)", FMT_RS_M2,
          "Não é puxado por anúncio extremo — bom número para a reunião."),
-        ("vs. referencial MRV", '=IF(REF_MRV>0,C6/REF_MRV-1,"—")', FMT_PCT,
-         '=IF(REF_MRV>0,IF(C8>0,"▲ Mercado acima do referencial MRV","▼ Mercado abaixo do referencial MRV"),'
-         '"Sem referencial MRV — informe na aba Configurações")'),
+        ("vs. referência", '=IF(REF_PRECO>0,C6/REF_PRECO-1,"—")', FMT_PCT,
+         '=IF(REF_PRECO>0,IF(C8>0,"▲ Mercado acima da referência","▼ Mercado abaixo da referência"),'
+         '"Sem preço de referência — informe na aba Configurações")'),
         ("Anúncios analisados", f"=COUNTA({rng('Bairro')})", "0", f'="Em "&COUNTA(BAIRROS!A{b1}:A{bn})&" bairros"'),
         ("▼ Abaixo da média", f'=COUNTIF({pos},"▼*")', "0", '=IF(C9>0,TEXT(C10/C9,"0%")&" dos anúncios","")'),
         ("▲ Acima da média", f'=COUNTIF({pos},"▲*")', "0", '=IF(C9>0,TEXT(C11/C9,"0%")&" dos anúncios","")'),
@@ -456,11 +456,11 @@ def gerar_excel(
         for letra in "BCD":
             res[f"{letra}{r}"].border = B_BAIXO
         res.row_dimensions[r].height = 20
-    res["C6"].font = res["C7"].font = Font(name=FONTE, size=12, bold=True, color=VERDE_ESCURO)
+    res["C6"].font = res["C7"].font = Font(name=FONTE, size=12, bold=True, color=PRIMARIA)
     res.conditional_formatting.add("C8", FormulaRule(formula=["AND(ISNUMBER(C8),C8>0)"],
                                                      font=Font(bold=True, color=LARANJA_TXT)))
     res.conditional_formatting.add("C8", FormulaRule(formula=["AND(ISNUMBER(C8),C8<=0)"],
-                                                     font=Font(bold=True, color=VERDE_ESCURO)))
+                                                     font=Font(bold=True, color=PRIMARIA)))
 
     linha_graf = 15
     res[f"B{linha_graf - 1}"], res[f"B{linha_graf - 1}"].font = "Preço/m² médio por bairro", F_SECAO
@@ -490,7 +490,7 @@ def gerar_excel(
     res[f"B{como_ler}"], res[f"B{como_ler}"].font = "Como ler", F_SECAO
     for k, txt in enumerate([
         "▼ Abaixo: preço/m² mais de 10% abaixo da média.   ● Na média: dentro de ±10%.   ▲ Acima: mais de 10% acima.",
-        "A faixa de 10% e o referencial MRV ficam na aba Configurações. Mudou lá, tudo recalcula.",
+        "A faixa de 10% e o preço de referência ficam na aba Configurações. Mudou lá, tudo recalcula.",
     ], start=como_ler + 1):
         res[f"B{k}"], res[f"B{k}"].font = txt, F_SUB
     _impressao(res, uma_pagina=True)
@@ -498,17 +498,17 @@ def gerar_excel(
     # ═════════════ INICIO ═════════════
     ini = abas["INICIO"]
     _pagina(ini, "PriceRadar — Inteligência de preço",
-            "Preço/m² de apartamentos à venda em portais concorrentes, comparado ao referencial MRV.",
+            "Preço/m² de apartamentos à venda em portais concorrentes, comparado a um preço de referência.",
             {"B": 22, "C": 95}, voltar=False)
     _cabecalho(ini, 5, [("B", "Aba", ESQ), ("C", "Para que serve", ESQ)])
     for r, (aba, rot, desc) in enumerate([
-        ("RESUMO", "Resumo", "Comece aqui: preço/m² médio e mediano, comparação com a MRV e ranking de bairros."),
+        ("RESUMO", "Resumo", "Comece aqui: preço/m² médio e mediano, comparação com a referência e ranking de bairros."),
         ("BAIRROS", "Por bairro", "Quantidade, preço/m² médio e posição de cada bairro."),
         ("MESMO PREDIO", "Mesmo prédio", "Exato mesmo prédio (rua e número idênticos): preço/m² de cada um."),
         ("MESMO LOCAL", "Mesmo local", "Mesmo ponto do mapa, sem número para confirmar — provável."),
         ("MESMO NOME", "Mesmo nome", "Ligados só pelo nome do empreendimento — confira."),
         ("ANUNCIOS", "Anúncios", "Base completa: um anúncio por linha, com filtro, link e foto."),
-        ("CONFIG", "Configurações", "Faixa de ±10% e referencial MRV. Única aba para editar."),
+        ("CONFIG", "Configurações", "Faixa de ±10% e preço de referência. Única aba para editar."),
     ], start=6):
         ini[f"B{r}"], ini[f"C{r}"] = rot, desc
         ini[f"B{r}"].hyperlink = f"#'{aba}'!A1"
@@ -531,7 +531,7 @@ def gerar_excel(
         ini[f"B{r}"].alignment = ini[f"C{r}"].alignment = ESQ
         ini[f"B{r}"].border = ini[f"C{r}"].border = B_BAIXO
 
-    for nome, cor in zip(nomes, (VERDE_ESCURO, VERDE_ESCURO, VERDE, VERDE, VERDE, VERDE, "BFBFBF", AMARELO)):
+    for nome, cor in zip(nomes, (PRIMARIA, PRIMARIA, VERDE, VERDE, VERDE, VERDE, "BFBFBF", AMARELO)):
         abas[nome].sheet_properties.tabColor = cor
     wb.active = 1                         # abre no RESUMO
     wb.calculation.fullCalcOnLoad = True  # openpyxl não grava resultado de fórmula

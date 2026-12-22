@@ -1,6 +1,6 @@
 """Testes da extração de fotos e de como elas atravessam o pipeline.
 
-Sem captura real dos portais ainda (a F1.1 do PLANO_MELHORIAS.md fica para
+Sem captura real dos portais ainda (a captura fica para
 quando houver acesso): os casos cobrem os formatos do schema.org e o molde de
 URL do CDN do Grupo ZAP, que é o que os scrapers vão entregar a `extrair_fotos`.
 """

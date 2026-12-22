@@ -3,7 +3,7 @@ import type { Empreendimento, GrupoEmpreendimento } from '../types'
 import { desvioPercentual, faixaPorDesvio, rotuloDesvio } from '../utils/posicionamento'
 import { NIVEL_INFO, SeloLancamento } from './EmpreendimentoCard'
 import { FotoCarrossel } from './FotoCarrossel'
-import { VariacaoMRVBadge } from './VariacaoMRVBadge'
+import { VariacaoRefBadge } from './VariacaoRefBadge'
 
 interface Props {
   empreendimento: Empreendimento
@@ -41,12 +41,12 @@ const EDIFICACAO_MAP: Record<string, { label: string; color: string; titulo: str
   },
   provavel_bloco: {
     label: 'Provável bloco',
-    color: 'bg-mrv-surface-2 text-mrv-text-muted border border-mrv-border',
+    color: 'bg-brand-surface-2 text-brand-text-muted border border-brand-border',
     titulo: 'Inferido: unidade até o 4º andar e sem elevador declarado',
   },
   indefinido: {
     label: 'Sem info',
-    color: 'bg-mrv-surface-2/60 text-mrv-text-dim border border-mrv-border/60',
+    color: 'bg-brand-surface-2/60 text-brand-text-dim border border-brand-border/60',
     titulo: 'O anúncio não informa elevador nem andar — não dá para afirmar torre ou bloco',
   },
 }
@@ -114,7 +114,7 @@ function RfScoreIndicator({ score }: { score: number }) {
   return (
     <div className="flex items-center gap-2" title={`RF Score: ${score.toFixed(2)} — ${label}`}>
       {/* Barra de progresso */}
-      <div className="w-14 h-1.5 bg-mrv-surface-2 rounded-full overflow-hidden flex-shrink-0">
+      <div className="w-14 h-1.5 bg-brand-surface-2 rounded-full overflow-hidden flex-shrink-0">
         <div
           className={`h-full rounded-full ${barColor} transition-all`}
           style={{ width: `${pct}%` }}
@@ -127,7 +127,7 @@ function RfScoreIndicator({ score }: { score: number }) {
 
 export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo, onAbrirGrupo }: Props) {
   const pos = calcularPosicionamento(e.preco_m2, precoM2Medio)
-  const portalCfg = PORTAL_MAP[e.portal] ?? { label: e.portal, color: 'bg-mrv-surface-2 text-mrv-text-muted' }
+  const portalCfg = PORTAL_MAP[e.portal] ?? { label: e.portal, color: 'bg-brand-surface-2 text-brand-text-muted' }
   const atrasoStagger = Math.min(indice, STAGGER_MAX_INDICE) * STAGGER_STEP_MS
 
   const nomePrincipal =
@@ -141,7 +141,7 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
 
   return (
     <div
-      className="bg-mrv-surface border border-mrv-border rounded-card shadow-card hover:shadow-card-hover hover:border-mrv-surface-2 transition-all duration-200 overflow-hidden flex group motion-safe:animate-fade-up"
+      className="bg-brand-surface border border-brand-border rounded-card shadow-card hover:shadow-card-hover hover:border-brand-surface-2 transition-all duration-200 overflow-hidden flex group motion-safe:animate-fade-up"
       style={{ animationDelay: `${atrasoStagger}ms` }}
     >
 
@@ -157,16 +157,16 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
           {/* Header: nome + preço total */}
           <div className="flex justify-between items-start gap-2 mb-2.5">
             <div className="flex-1 min-w-0">
-              <h3 className="font-bold text-mrv-text text-sm leading-snug line-clamp-1 tracking-tight">
+              <h3 className="font-bold text-brand-text text-sm leading-snug line-clamp-1 tracking-tight">
                 {nomePrincipal}
               </h3>
               {nomeSecundario && (
-                <p className="text-[11px] text-mrv-text-muted line-clamp-1 mt-0.5 leading-snug">
+                <p className="text-[11px] text-brand-text-muted line-clamp-1 mt-0.5 leading-snug">
                   {nomeSecundario}
                 </p>
               )}
             </div>
-            <span className="font-data font-bold text-mrv-text text-sm whitespace-nowrap ml-1 flex-shrink-0">
+            <span className="font-data font-bold text-brand-text text-sm whitespace-nowrap ml-1 flex-shrink-0">
               {formatarMoeda(e.preco)}
             </span>
           </div>
@@ -179,7 +179,7 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
             <SeloMudanca empreendimento={e} />
             <SeloLancamento valor={e.eh_lancamento} />
             {e.construtora && (
-              <span className="text-[10px] font-medium text-mrv-text-muted bg-mrv-surface-2/60 px-2 py-0.5 rounded-full">
+              <span className="text-[10px] font-medium text-brand-text-muted bg-brand-surface-2/60 px-2 py-0.5 rounded-full">
                 {e.construtora}
               </span>
             )}
@@ -192,12 +192,12 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
               </span>
             )}
             {e.bairro && (
-              <span className="text-[10px] font-medium text-mrv-text-muted flex items-center gap-0.5">
+              <span className="text-[10px] font-medium text-brand-text-muted flex items-center gap-0.5">
                 <MapPin size={9} />
                 {e.bairro}
               </span>
             )}
-            <span className="text-[10px] text-mrv-text-dim ml-auto flex-shrink-0">{e.area_m2} m²</span>
+            <span className="text-[10px] text-brand-text-dim ml-auto flex-shrink-0">{e.area_m2} m²</span>
           </div>
 
           {/* Mesmo prédio: compara o anúncio com a mediana do próprio prédio,
@@ -206,22 +206,22 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
             <button
               type="button"
               onClick={() => onAbrirGrupo?.(grupo)}
-              className="-mt-1 mb-3 w-full flex items-center gap-1.5 text-left text-[10px] text-mrv-text-muted bg-mrv-surface-2/50 border border-mrv-border rounded-card px-2 py-1.5 hover:border-mrv-green hover:text-mrv-text transition-colors"
+              className="-mt-1 mb-3 w-full flex items-center gap-1.5 text-left text-[10px] text-brand-text-muted bg-brand-surface-2/50 border border-brand-border rounded-card px-2 py-1.5 hover:border-brand-primary hover:text-brand-text transition-colors"
               title="Abrir o dossiê do prédio"
             >
-              <Building2 size={11} className="text-mrv-text-dim flex-shrink-0" />
+              <Building2 size={11} className="text-brand-text-dim flex-shrink-0" />
               <span className="truncate">
                 {e.vinculo_grupo === 'provavel'
                   ? 'Provável do prédio (sem número): '
                   : `${(NIVEL_INFO[grupo.nivel] ?? NIVEL_INFO.mesmo_nome).rotulo}: `}
-                <strong className="text-mrv-text">{grupo.n_anuncios} anúncios</strong>
+                <strong className="text-brand-text">{grupo.n_anuncios} anúncios</strong>
                 {' · mediana '}{formatarMoeda(grupo.preco_m2_mediana)}/m²
               </span>
               {grupo.preco_m2_mediana > 0 && (() => {
                 const vs = ((e.preco_m2 - grupo.preco_m2_mediana) / grupo.preco_m2_mediana) * 100
                 if (Math.abs(vs) < 0.5) return null
                 return (
-                  <span className={`ml-auto font-semibold whitespace-nowrap ${vs < 0 ? 'text-mrv-price-low' : 'text-mrv-price-high'}`}>
+                  <span className={`ml-auto font-semibold whitespace-nowrap ${vs < 0 ? 'text-brand-price-low' : 'text-brand-price-high'}`}>
                     {vs > 0 ? '+' : ''}{vs.toFixed(0)}% vs prédio
                   </span>
                 )
@@ -232,28 +232,28 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
           {/* Logradouro em linha própria: é dado de rua, não de bairro, e
               misturar os dois foi o que quebrou o filtro por bairro. */}
           {e.endereco && (
-            <p className="text-[10px] text-mrv-text-dim -mt-2 mb-3 truncate" title={e.endereco}>
+            <p className="text-[10px] text-brand-text-dim -mt-2 mb-3 truncate" title={e.endereco}>
               {e.endereco}
             </p>
           )}
 
           {/* Detalhes: quartos, banheiros, vagas */}
-          <div className="flex items-center gap-3.5 text-[11px] text-mrv-text-muted py-2.5 border-t border-b border-mrv-border/50 mb-3">
+          <div className="flex items-center gap-3.5 text-[11px] text-brand-text-muted py-2.5 border-t border-b border-brand-border/50 mb-3">
             {e.quartos != null && (
               <span className="flex items-center gap-1">
-                <BedDouble size={11} className="text-mrv-text-dim" />
+                <BedDouble size={11} className="text-brand-text-dim" />
                 {e.quartos} qto{e.quartos !== 1 ? 's' : ''}
               </span>
             )}
             {e.banheiros != null && (
               <span className="flex items-center gap-1">
-                <Bath size={11} className="text-mrv-text-dim" />
+                <Bath size={11} className="text-brand-text-dim" />
                 {e.banheiros} bnh
               </span>
             )}
             {e.vagas != null && (
               <span className="flex items-center gap-1">
-                <Car size={11} className="text-mrv-text-dim" />
+                <Car size={11} className="text-brand-text-dim" />
                 {e.vagas} vaga{e.vagas !== 1 ? 's' : ''}
               </span>
             )}
@@ -264,19 +264,19 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
             {/* Linha 1: preço/m² e variação */}
             <div className="flex items-end justify-between gap-2 mb-2">
               <div>
-                <p className="text-[10px] text-mrv-text-dim mb-1 tracking-wide">Preço/m²</p>
+                <p className="text-[10px] text-brand-text-dim mb-1 tracking-wide">Preço/m²</p>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span className="font-data font-bold text-mrv-text text-[1.2rem] leading-none" style={{ letterSpacing: '-0.02em' }}>
+                  <span className="font-data font-bold text-brand-text text-[1.2rem] leading-none" style={{ letterSpacing: '-0.02em' }}>
                     {formatarMoeda(e.preco_m2)}
                   </span>
                   <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${pos.pctBg} ${pos.pctColor}`}>
                     {pos.label}
                   </span>
                 </div>
-                {/* Badge variação MRV */}
-                {e.variacao_mrv_pct != null && (
+                {/* Badge variação vs. referência */}
+                {e.variacao_ref_pct != null && (
                   <div className="mt-1.5">
-                    <VariacaoMRVBadge variacao={e.variacao_mrv_pct} />
+                    <VariacaoRefBadge variacao={e.variacao_ref_pct} />
                   </div>
                 )}
               </div>
@@ -285,7 +285,7 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
                 href={e.url_anuncio}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-1 text-[11px] font-semibold text-mrv-text-muted border border-mrv-border px-2.5 py-1.5 rounded-card hover:border-mrv-green hover:text-mrv-text transition-colors whitespace-nowrap flex-shrink-0"
+                className="flex items-center gap-1 text-[11px] font-semibold text-brand-text-muted border border-brand-border px-2.5 py-1.5 rounded-card hover:border-brand-primary hover:text-brand-text transition-colors whitespace-nowrap flex-shrink-0"
               >
                 Ver <ExternalLink size={10} />
               </a>
@@ -293,8 +293,8 @@ export function ResultCard({ empreendimento: e, precoM2Medio, indice = 0, grupo,
 
             {/* Linha 2: rf_score (se disponível) */}
             {e.rf_score != null && (
-              <div className="flex items-center gap-2 pt-2 border-t border-mrv-border/40">
-                <span className="text-[10px] text-mrv-text-dim tracking-wide">Confiabilidade RF</span>
+              <div className="flex items-center gap-2 pt-2 border-t border-brand-border/40">
+                <span className="text-[10px] text-brand-text-dim tracking-wide">Confiabilidade RF</span>
                 <RfScoreIndicator score={e.rf_score} />
               </div>
             )}

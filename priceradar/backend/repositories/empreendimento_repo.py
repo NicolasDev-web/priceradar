@@ -1,7 +1,7 @@
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from database.models_db import BuscaSalva, EmpreendimentoDB, ReferencialMRV
+from database.models_db import BuscaSalva, EmpreendimentoDB, ReferencialPreco
 from scraper.rsc_grupozap import chave_url
 from services.evolucao import MIN_AMOSTRA_PONTO
 from services.texto import normalizar
@@ -170,13 +170,13 @@ async def preco_m2_historico(db: AsyncSession, cidade: str, quartos: int | None)
     ]
 
 
-async def upsert_referencial_mrv(
+async def upsert_referencial(
     db: AsyncSession, cidade: str, produto: str, quartos: int | None, preco_m2: float
 ) -> None:
     from datetime import datetime
-    q = select(ReferencialMRV).where(
-        ReferencialMRV.cidade.ilike(f"%{cidade.lower()}%"),
-        ReferencialMRV.quartos == quartos,
+    q = select(ReferencialPreco).where(
+        ReferencialPreco.cidade.ilike(f"%{cidade.lower()}%"),
+        ReferencialPreco.quartos == quartos,
     )
     result = await db.execute(q)
     existente = result.scalar_one_or_none()
@@ -186,20 +186,20 @@ async def upsert_referencial_mrv(
         existente.preco_m2 = preco_m2
         existente.atualizado_em = datetime.utcnow()
     else:
-        db.add(ReferencialMRV(cidade=cidade.lower(), produto=produto, quartos=quartos, preco_m2=preco_m2))
+        db.add(ReferencialPreco(cidade=cidade.lower(), produto=produto, quartos=quartos, preco_m2=preco_m2))
 
     await db.commit()
 
 
-async def get_referencial_mrv(db: AsyncSession, cidade: str, quartos: int | None) -> float | None:
+async def get_referencial(db: AsyncSession, cidade: str, quartos: int | None) -> float | None:
     q = (
-        select(ReferencialMRV.preco_m2)
-        .where(ReferencialMRV.cidade.ilike(f"%{cidade.split(',')[0].strip().lower()}%"))
-        .order_by(ReferencialMRV.atualizado_em.desc())
+        select(ReferencialPreco.preco_m2)
+        .where(ReferencialPreco.cidade.ilike(f"%{cidade.split(',')[0].strip().lower()}%"))
+        .order_by(ReferencialPreco.atualizado_em.desc())
         .limit(1)
     )
     if quartos:
-        q = q.where(ReferencialMRV.quartos == quartos)
+        q = q.where(ReferencialPreco.quartos == quartos)
     result = await db.execute(q)
     row = result.scalar_one_or_none()
     return float(row) if row is not None else None

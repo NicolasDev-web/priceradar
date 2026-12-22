@@ -13,7 +13,7 @@ services:
     env_file: .env
     volumes:
       # O container é descartável; este volume não é. Aqui moram o SQLite
-      # (histórico, cache de buscas e o referencial MRV digitado à mão), os
+      # (histórico, cache de buscas e o preço de referência digitado à mão), os
       # dois caches JSON e o perfil do Chromium.
       - priceradar-dados:/data
     # Sem portas publicadas: quem fala com a internet é o Caddy. A aplicação

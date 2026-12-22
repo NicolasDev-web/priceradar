@@ -1,7 +1,6 @@
 # Como rodar o PriceRadar
 
-Todos os comandos são para **PowerShell no Windows**, a partir da raiz do repositório
-(`C:\Users\Nicolas\Documents\GitHub\priceradar`).
+Todos os comandos são para **PowerShell no Windows**, a partir da raiz do repositório.
 
 ---
 
@@ -257,6 +256,3 @@ priceradar/frontend/
   src/components/      a UI
   dist/                build servido pelo .bat — regerar após editar
 ```
-
-Dois documentos vizinhos: `RESUMO_PROJETO.md` (estado do projeto, fica só na máquina) e
-`.claude/documentacaoantibot.md` (por que a coleta é espaçada do jeito que é).

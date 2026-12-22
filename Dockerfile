@@ -43,7 +43,7 @@ COPY --from=frontend /frontend/dist /app/priceradar/frontend/dist
 
 # Tudo que sobrevive a um restart mora aqui. O filesystem do container é
 # efêmero: sem montar um volume em /data, some o histórico, o cache de buscas
-# e o referencial MRV — que é digitado à mão e não se regenera sozinho.
+# e o preço de referência — que é digitado à mão e não se regenera sozinho.
 ENV DATABASE_URL="sqlite+aiosqlite:////data/priceradar.db" \
     BAIRROS_CACHE_PATH=/data/bairros_por_cidade.json \
     HISTORICO_FONTES_PATH=/data/historico_fontes.json \

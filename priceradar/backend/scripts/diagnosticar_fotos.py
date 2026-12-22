@@ -1,4 +1,4 @@
-"""Diagnóstico de volume e fotos por portal — a F1.1 e a F4.1 do PLANO_MELHORIAS.md.
+"""Diagnóstico de volume e fotos por portal.
 
 Roda cada scraper UMA vez na busca de referência (Fortaleza, CE — R$ 280k a
 500k — 2 quartos) e responde, por portal:
@@ -100,7 +100,7 @@ async def _foto_abre(url: str) -> str:
 # ── Captura das respostas HTTP (sem requisição extra) ────────────────────────
 
 # Rótulos da classificação — exatamente os da definição do agente
-# medicao-portais, para o BASELINE.json comparar medições entre si.
+# as medições serem comparáveis entre si.
 OK, BLOQUEADO, PARSER_QUEBRADO, SEM_INVENTARIO, ERRO = (
     "ok", "bloqueado", "parser quebrado", "sem inventário", "erro")
 
@@ -265,7 +265,7 @@ def _capturar_http(coletor: ColetorHttp):
 
 def classificar(anuncios: int, erro: str | None, primeira: dict | None) -> str:
     """
-    Rótulos da definição do agente medicao-portais:
+    Rótulos:
 
     - erro: exceção no scraper (os scrapers engolem a maioria; só o que escapa);
     - ok: trouxe anúncio — mesmo que alguma página tenha falhado;

@@ -26,15 +26,15 @@ export function ComparativoBairros({ dados, minimoConfiavel }: Props) {
   const maiorMediana = Math.max(...dados.map(d => d.preco_m2_mediana))
 
   return (
-    <div className="bg-mrv-surface border border-mrv-border rounded-panel p-5 mb-6">
-      <h2 className="text-[11px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-4">
+    <div className="bg-brand-surface border border-brand-border rounded-panel p-5 mb-6">
+      <h2 className="text-[11px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-4">
         Comparativo por bairro
       </h2>
 
       <div className="overflow-x-auto">
         <table className="w-full text-sm min-w-[520px]">
           <thead>
-            <tr className="text-[10px] uppercase tracking-wider text-mrv-text-dim">
+            <tr className="text-[10px] uppercase tracking-wider text-brand-text-dim">
               <th className="text-left font-semibold pb-2">Bairro</th>
               <th className="text-right font-semibold pb-2">Anúncios</th>
               <th className="text-right font-semibold pb-2">Preço/m² mediano</th>
@@ -45,9 +45,9 @@ export function ComparativoBairros({ dados, minimoConfiavel }: Props) {
             {dados.map(b => {
               const amostraFraca = b.total < minimoConfiavel
               return (
-                <tr key={b.bairro} className="border-t border-mrv-border/60">
+                <tr key={b.bairro} className="border-t border-brand-border/60">
                   <td className="py-2.5 pr-3">
-                    <span className="font-medium text-mrv-text">{b.bairro}</span>
+                    <span className="font-medium text-brand-text">{b.bairro}</span>
                     {amostraFraca && (
                       <span
                         className="ml-2 inline-flex items-center gap-1 text-[10px] text-amber-300/90"
@@ -58,20 +58,20 @@ export function ComparativoBairros({ dados, minimoConfiavel }: Props) {
                       </span>
                     )}
                   </td>
-                  <td className="py-2.5 text-right font-data text-mrv-text-muted">{b.total}</td>
+                  <td className="py-2.5 text-right font-data text-brand-text-muted">{b.total}</td>
                   <td className="py-2.5 text-right">
                     <div className="flex items-center justify-end gap-2">
                       {/* Barra proporcional: a comparação visual é o ponto da tabela */}
                       <span
-                        className="hidden md:block h-1.5 rounded-full bg-mrv-green"
+                        className="hidden md:block h-1.5 rounded-full bg-brand-primary"
                         style={{ width: `${Math.round((b.preco_m2_mediana / maiorMediana) * 90)}px` }}
                       />
-                      <span className={`font-data font-bold ${amostraFraca ? 'text-mrv-text-muted' : 'text-mrv-text'}`}>
+                      <span className={`font-data font-bold ${amostraFraca ? 'text-brand-text-muted' : 'text-brand-text'}`}>
                         {moeda(b.preco_m2_mediana)}
                       </span>
                     </div>
                   </td>
-                  <td className="py-2.5 text-right text-[11px] text-mrv-text-dim font-data hidden sm:table-cell">
+                  <td className="py-2.5 text-right text-[11px] text-brand-text-dim font-data hidden sm:table-cell">
                     {moeda(b.preco_m2_min)} – {moeda(b.preco_m2_max)}
                   </td>
                 </tr>

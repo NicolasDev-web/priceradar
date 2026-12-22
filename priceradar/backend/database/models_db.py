@@ -52,7 +52,7 @@ class EmpreendimentoDB(Base):
     preco               = Column(Float, nullable=False)
     area_m2             = Column(Float, nullable=False)
     preco_m2            = Column(Float, nullable=False, index=True)
-    variacao_mrv_pct    = Column(Float, nullable=True)
+    variacao_ref_pct    = Column(Float, nullable=True)
     quartos             = Column(Integer, nullable=True)
     banheiros           = Column(Integer, nullable=True)
     vagas               = Column(Integer, nullable=True)
@@ -66,8 +66,8 @@ class EmpreendimentoDB(Base):
     busca = relationship("BuscaSalva", back_populates="empreendimentos")
 
 
-class ReferencialMRV(Base):
-    __tablename__ = "referencial_mrv"
+class ReferencialPreco(Base):
+    __tablename__ = "referencial_preco"
 
     id            = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
     cidade        = Column(String, nullable=False, index=True)

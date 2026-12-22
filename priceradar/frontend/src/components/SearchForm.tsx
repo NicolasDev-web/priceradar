@@ -27,12 +27,12 @@ const MAX_SUGESTOES_CIDADE = 8
 const MAX_SUGESTOES_BAIRRO = 12
 
 const inputBase =
-  'w-full bg-mrv-base border border-mrv-border rounded-card px-4 py-2.5 text-sm text-mrv-text placeholder-mrv-text-dim ' +
-  'focus:outline-none focus:border-mrv-green focus:ring-1 focus:ring-mrv-green/30 transition-all ' +
+  'w-full bg-brand-base border border-brand-border rounded-card px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-dim ' +
+  'focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/30 transition-all ' +
   'font-sans'
 
 const labelBase =
-  'block text-[10px] font-semibold text-mrv-text-dim mb-1.5 uppercase tracking-[0.1em]'
+  'block text-[10px] font-semibold text-brand-text-dim mb-1.5 uppercase tracking-[0.1em]'
 
 export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Props) {
   const [cidade, setCidade] = useState('Fortaleza, CE')
@@ -164,14 +164,14 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-mrv-surface border border-mrv-border rounded-panel p-5 mb-5">
+    <form onSubmit={handleSubmit} className="bg-brand-surface border border-brand-border rounded-panel p-5 mb-5">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-start">
 
         {/* Cidade com sugestão */}
         <div className="lg:col-span-3 relative">
           <label className={labelBase}>
             Cidade{' '}
-            <span className="normal-case text-mrv-text-dim font-normal">(com a UF)</span>
+            <span className="normal-case text-brand-text-dim font-normal">(com a UF)</span>
           </label>
           <input
             ref={cidadeRef}
@@ -186,23 +186,23 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
             className={inputBase}
           />
           {mostrarSugestoes && sugestoes.length > 0 && (
-            <ul className="absolute z-20 left-0 right-0 mt-1 bg-mrv-surface-2 border border-mrv-border rounded-card shadow-xl overflow-hidden max-h-64 overflow-y-auto motion-safe:animate-fade-up">
+            <ul className="absolute z-20 left-0 right-0 mt-1 bg-brand-surface-2 border border-brand-border rounded-card shadow-xl overflow-hidden max-h-64 overflow-y-auto motion-safe:animate-fade-up">
               {sugestoes.map(([nome, uf]) => (
                 <li key={`${nome}-${uf}`}>
                   <button
                     type="button"
                     onMouseDown={e => e.preventDefault()}
                     onClick={() => selecionarCidade(nome, uf)}
-                    className="w-full text-left px-4 py-2 text-sm text-mrv-text hover:bg-mrv-green/20 transition-colors flex items-center justify-between gap-2"
+                    className="w-full text-left px-4 py-2 text-sm text-brand-text hover:bg-brand-primary/20 transition-colors flex items-center justify-between gap-2"
                   >
                     <span>{nome}</span>
-                    <span className="text-[10px] text-mrv-text-dim font-semibold">{uf}</span>
+                    <span className="text-[10px] text-brand-text-dim font-semibold">{uf}</span>
                   </button>
                 </li>
               ))}
             </ul>
           )}
-          <p className="text-[10px] text-mrv-text-dim mt-1">
+          <p className="text-[10px] text-brand-text-dim mt-1">
             Municípios do Nordeste — o campo aceita qualquer cidade digitada.
           </p>
         </div>
@@ -211,19 +211,19 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
         <div className="lg:col-span-3 relative">
           <label className={labelBase}>
             Bairros{' '}
-            <span className="normal-case text-mrv-text-dim font-normal">(opc.)</span>
+            <span className="normal-case text-brand-text-dim font-normal">(opc.)</span>
           </label>
           <div className={`${inputBase} flex flex-wrap items-center gap-1.5 min-h-[42px] py-1.5`}>
             {bairros.map(b => (
               <span
                 key={b}
-                className="flex items-center gap-1 bg-mrv-green/25 border border-mrv-green/40 text-mrv-text text-[11px] font-medium px-2 py-0.5 rounded-full"
+                className="flex items-center gap-1 bg-brand-primary/25 border border-brand-primary/40 text-brand-text text-[11px] font-medium px-2 py-0.5 rounded-full"
               >
                 {b}
                 <button
                   type="button"
                   onClick={() => setBairros(bairros.filter(x => x !== b))}
-                  className="text-mrv-text-muted hover:text-mrv-text"
+                  className="text-brand-text-muted hover:text-brand-text"
                   aria-label={`Remover ${b}`}
                 >
                   <X size={11} />
@@ -242,21 +242,21 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
               }, 150)}
               placeholder={bairros.length ? '' : 'Ex: Aldeota, Meireles'}
               autoComplete="off"
-              className="flex-1 min-w-[80px] bg-transparent outline-none text-sm placeholder-mrv-text-dim"
+              className="flex-1 min-w-[80px] bg-transparent outline-none text-sm placeholder-brand-text-dim"
             />
           </div>
 
           {/* Bairros da cidade escolhida, vindos dos próprios portais —
               são os que têm oferta, não uma lista administrativa. */}
           {mostrarBairros && sugestoesBairro.length > 0 && (
-            <ul className="absolute z-20 left-0 right-0 mt-1 bg-mrv-surface-2 border border-mrv-border rounded-card shadow-xl overflow-hidden max-h-56 overflow-y-auto motion-safe:animate-fade-up">
+            <ul className="absolute z-20 left-0 right-0 mt-1 bg-brand-surface-2 border border-brand-border rounded-card shadow-xl overflow-hidden max-h-56 overflow-y-auto motion-safe:animate-fade-up">
               {sugestoesBairro.map(b => (
                 <li key={b}>
                   <button
                     type="button"
                     onMouseDown={e => e.preventDefault()}
                     onClick={() => { adicionarBairro(b); setMostrarBairros(false) }}
-                    className="w-full text-left px-4 py-2 text-sm text-mrv-text hover:bg-mrv-green/20 transition-colors"
+                    className="w-full text-left px-4 py-2 text-sm text-brand-text hover:bg-brand-primary/20 transition-colors"
                   >
                     {b}
                   </button>
@@ -265,7 +265,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
             </ul>
           )}
 
-          <p className="text-[10px] text-mrv-text-dim mt-1">
+          <p className="text-[10px] text-brand-text-dim mt-1">
             {bairrosDaCidade.length
               ? `${bairrosDaCidade.length} bairros com oferta. Vários = comparativo.`
               : 'Enter ou vírgula para adicionar. Vários bairros = comparativo.'}
@@ -276,7 +276,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
         <div className="lg:col-span-3">
           <label className={labelBase}>Preço mínimo</label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mrv-text-dim text-xs">R$</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-text-dim text-xs">R$</span>
             <input
               type="text"
               value={precoMin}
@@ -290,7 +290,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
         <div className="lg:col-span-3">
           <label className={labelBase}>Preço máximo</label>
           <div className="relative">
-            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mrv-text-dim text-xs">R$</span>
+            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-text-dim text-xs">R$</span>
             <input
               type="text"
               value={precoMax}
@@ -347,8 +347,8 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
 
       <div className="flex items-center justify-between gap-3 mt-4 flex-wrap">
         {tipoEdificacao === 'torre' && (
-          <p className="text-[11px] text-mrv-text-muted flex items-center gap-1.5">
-            <Building2 size={12} className="text-mrv-text-dim" />
+          <p className="text-[11px] text-brand-text-muted flex items-center gap-1.5">
+            <Building2 size={12} className="text-brand-text-dim" />
             Torre = elevador declarado no anúncio ou unidade acima do 5º andar.
           </p>
         )}
@@ -361,7 +361,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
         <button
           type="submit"
           disabled={loading}
-          className="ml-auto flex items-center gap-2 bg-mrv-orange hover:bg-mrv-orange-dark disabled:opacity-40 text-white font-semibold text-sm px-6 py-2.5 rounded-card transition-colors"
+          className="ml-auto flex items-center gap-2 bg-brand-accent hover:bg-brand-accent-dark disabled:opacity-40 text-white font-semibold text-sm px-6 py-2.5 rounded-card transition-colors"
         >
           <Search size={15} />
           {loading ? 'Buscando...' : 'Buscar concorrentes'}
@@ -369,7 +369,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
       </div>
 
       {onProcurarEmpreendimento && (
-        <div className="mt-5 pt-4 border-t border-mrv-border/60">
+        <div className="mt-5 pt-4 border-t border-brand-border/60">
           <p className={labelBase}>
             Procurar empreendimento{' '}
             <span className="normal-case font-normal">
@@ -408,7 +408,7 @@ export function SearchForm({ onBuscar, onProcurarEmpreendimento, loading }: Prop
                 type="button"
                 onClick={procurar}
                 disabled={!podeProcurar}
-                className="w-full flex items-center justify-center gap-2 border border-mrv-green/60 text-mrv-text hover:bg-mrv-green disabled:opacity-40 disabled:hover:bg-transparent font-semibold text-sm px-4 py-2.5 rounded-card transition-colors"
+                className="w-full flex items-center justify-center gap-2 border border-brand-primary/60 text-brand-text hover:bg-brand-primary disabled:opacity-40 disabled:hover:bg-transparent font-semibold text-sm px-4 py-2.5 rounded-card transition-colors"
               >
                 <Building2 size={15} />
                 Procurar empreendimento

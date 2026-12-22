@@ -3,7 +3,7 @@
  *
  * Só as fotos que vieram na página de resultados do portal — buscar a galeria
  * completa custaria uma requisição por anúncio, e é assim que os portais
- * reconhecem robô (decisão do PLANO_MELHORIAS.md, F1).
+ * reconhecem robô.
  *
  * Anúncio sem foto NÃO some: mostra uma ilustração com o selo "Foto
  * ilustrativa". O selo é o ponto — um desenho genérico sem aviso seria lido
@@ -32,7 +32,7 @@ const LIMIAR_SWIPE_PX = 40
 const SETA =
   'absolute top-1/2 -translate-y-1/2 flex items-center justify-center w-7 h-7 rounded-full ' +
   'bg-black/55 text-white hover:bg-black/75 transition-opacity ' +
-  'focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-mrv-green ' +
+  'focus-visible:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary ' +
   '[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/foto:opacity-100'
 
 /**
@@ -91,7 +91,7 @@ function useSwipe(onEsquerda: () => void, onDireita: () => void) {
 function FotoIlustrativa() {
   return (
     <div
-      className="absolute inset-0 flex flex-col items-center justify-center bg-mrv-surface-2 text-mrv-text-dim"
+      className="absolute inset-0 flex flex-col items-center justify-center bg-brand-surface-2 text-brand-text-dim"
       role="img"
       aria-label="Foto ilustrativa: o anúncio não trouxe foto do imóvel"
       title="O anúncio não trouxe foto do imóvel — esta imagem é genérica"
@@ -116,7 +116,7 @@ function FotoIlustrativa() {
       <span className="mt-2 flex items-center gap-1 text-[10px] font-medium">
         <ImageOff size={11} /> Anúncio sem foto
       </span>
-      <span className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-mrv-orange text-white shadow">
+      <span className="absolute top-2 left-2 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-brand-accent text-white shadow">
         Foto ilustrativa
       </span>
     </div>
@@ -257,7 +257,7 @@ export function FotoCarrossel({ fotos, titulo }: Props) {
   return (
     <>
       <div
-        className="relative aspect-[16/10] overflow-hidden bg-mrv-surface-2 group/foto touch-pan-y"
+        className="relative aspect-[16/10] overflow-hidden bg-brand-surface-2 group/foto touch-pan-y"
         role="group"
         aria-roledescription="carrossel"
         aria-label={`Fotos de ${titulo}`}

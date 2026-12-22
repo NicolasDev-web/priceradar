@@ -1,5 +1,5 @@
 /**
- * Ordenação dos cards (F4.7 do PLANO_MELHORIAS.md).
+ * Ordenação dos cards.
  *
  * Padrão: preço/m² crescente — é a pergunta do produto ("quem está mais
  * barato por m²?"). As outras ordens existem para investigar, e toda ordem

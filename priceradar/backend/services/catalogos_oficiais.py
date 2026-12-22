@@ -33,13 +33,16 @@ class ProvedorOficial:
     construtora: str
     dominio: str
     listagem: str
+    # Rota de detalhe conhecida, para catálogos que não publicam lista confiável.
+    detalhe: str | None = None
 
     def url_listagem(self, cidade_slug: str, uf: str) -> str:
         return self.listagem.format(cidade=cidade_slug, uf=uf.lower())
 
 
 PROVEDORES = (
-    ProvedorOficial("mrv", "MRV", "https://www.mrv.com.br", "https://www.mrv.com.br/imoveis/{uf}/{cidade}"),
+    ProvedorOficial("mrv", "MRV", "https://www.mrv.com.br", "https://www.mrv.com.br/imoveis/{uf}/{cidade}",
+                    detalhe="/imoveis/{estado}/{cidade}/apartamentos-{nome}"),
     ProvedorOficial("direcional", "Direcional", "https://www.direcional.com.br", "https://www.direcional.com.br/empreendimentos/?cidade={cidade}"),
     ProvedorOficial("tenda", "Tenda", "https://tenda.com", "https://tenda.com/apartamentos-a-venda/{uf}/{cidade}"),
     ProvedorOficial("cury", "Cury", "https://cury.net", "https://cury.net/imoveis?cidade={cidade}"),
@@ -56,7 +59,7 @@ def _cidade(cidade: str) -> tuple[str, str, str]:
 
 def _url_direta(provedor: ProvedorOficial, cidade: str, nome: str) -> dict | None:
     """Rotas de detalhe conhecidas para catálogos que não publicam lista confiável."""
-    if provedor.nome != "mrv":
+    if not provedor.detalhe:
         return None
     _, uf, cidade_slug = _cidade(cidade)
     estados = {"ce": "ceara", "sp": "sao-paulo", "rj": "rio-de-janeiro",
@@ -67,7 +70,7 @@ def _url_direta(provedor: ProvedorOficial, cidade: str, nome: str) -> dict | Non
     nome_slug = re.sub(r"[^a-z0-9]+", "-", normalizar(nome)).strip("-")
     if not estado or not nome_slug:
         return None
-    url = f"{provedor.dominio}/imoveis/{estado}/{cidade_slug}/apartamentos-{nome_slug}"
+    url = provedor.dominio + provedor.detalhe.format(estado=estado, cidade=cidade_slug, nome=nome_slug)
     return {"nome": nome, "url": url}
 
 
@@ -75,8 +78,8 @@ def _nome_catalogo_compativel(candidato: str | None, alvo: str) -> bool:
     """Exige os tokens distintivos; a similaridade de caracteres aceita falsos positivos curtos.
 
     ``normalizar_nome`` já remove termos genéricos como "Parque" e
-    "Residencial", então Parque Marista compara pela palavra distintiva
-    ``marista``. Nomes de um token precisam de igualdade exata.
+    "Residencial", então Parque Aurora compara pela palavra distintiva
+    ``aurora``. Nomes de um token precisam de igualdade exata.
     """
     nome = normalizar_nome(candidato)
     termos = set(alvo.split())

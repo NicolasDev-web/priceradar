@@ -78,7 +78,7 @@ async def salvar_busca(db: AsyncSession, busca: BuscaRequest, resultado: BuscaRe
             preco=emp.preco,
             area_m2=emp.area_m2,
             preco_m2=emp.preco_m2,
-            variacao_mrv_pct=emp.variacao_mrv_pct,
+            variacao_ref_pct=emp.variacao_ref_pct,
             quartos=emp.quartos,
             banheiros=emp.banheiros,
             vagas=emp.vagas,
@@ -123,7 +123,7 @@ async def buscar_cache_recente(
     db: AsyncSession,
     request: BuscaRequest,
     minutos_validade: int,
-    preco_m2_mrv: float | None = None,
+    preco_m2_ref: float | None = None,
 ) -> BuscaResponse | None:
     """
     Procura uma busca idêntica (mesmos cidade/preço/quartos/banheiros/bairro/
@@ -150,8 +150,8 @@ async def buscar_cache_recente(
     empreendimentos = []
     for e in busca.empreendimentos:
         variacao = None
-        if preco_m2_mrv and preco_m2_mrv > 0:
-            variacao = round(((e.preco_m2 - preco_m2_mrv) / preco_m2_mrv) * 100, 1)
+        if preco_m2_ref and preco_m2_ref > 0:
+            variacao = round(((e.preco_m2 - preco_m2_ref) / preco_m2_ref) * 100, 1)
         empreendimentos.append(Empreendimento(
             id=e.id,
             nome_anuncio=e.nome_anuncio,
@@ -173,8 +173,8 @@ async def buscar_cache_recente(
             preco=e.preco,
             area_m2=e.area_m2,
             preco_m2=e.preco_m2,
-            preco_m2_mrv=preco_m2_mrv,
-            variacao_mrv_pct=variacao,
+            preco_m2_ref=preco_m2_ref,
+            variacao_ref_pct=variacao,
             quartos=e.quartos,
             banheiros=e.banheiros,
             vagas=e.vagas,
@@ -195,7 +195,7 @@ async def buscar_cache_recente(
         preco_m2_mediana=round(statistics.median(precos_m2), 2) if precos_m2 else 0.0,
         preco_m2_min=min(precos_m2) if precos_m2 else 0.0,
         preco_m2_max=max(precos_m2) if precos_m2 else 0.0,
-        preco_m2_mrv=preco_m2_mrv,
+        preco_m2_ref=preco_m2_ref,
         empreendimentos=empreendimentos,
         tempo_coleta_segundos=0.0,
         sem_localizacao=sum(1 for x in empreendimentos if x.latitude is None),

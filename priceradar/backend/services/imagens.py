@@ -1,4 +1,4 @@
-"""Proxy das fotos dos anúncios, com cache em disco — F1.9 do PLANO_MELHORIAS.md.
+"""Proxy das fotos dos anúncios, com cache em disco.
 
 O card carrega a foto direto do CDN do portal. Isso falha em dois casos:
 - a rede de quem abre o app bloqueia o CDN (filtro corporativo);

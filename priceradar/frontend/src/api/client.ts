@@ -8,12 +8,12 @@ import type {
   HistoricoResponse,
   ProcurarEmpreendimentoRequest,
   ProgressoBusca,
-  ReferencialMRVInput,
-  ReferencialMRVResponse,
+  ReferencialInput,
+  ReferencialResponse,
 } from '../types'
 
 // Vazio = mesma origem. O mesmo build roda em dois lugares:
-// - servido pelo próprio FastAPI (link da rede do escritório, localhost, Funnel):
+// - servido pelo próprio FastAPI (link da rede local, localhost, Funnel):
 //   a API está no mesmo host:porta. Usar a URL do Funnel aqui faria o navegador
 //   de quem abriu pelo IP da rede cair no CORS e ver só "Network Error";
 // - no Cloudflare Pages: a API está em outro host, o de VITE_API_URL.
@@ -105,14 +105,14 @@ export async function consultarProgressoBusca(jobId: string): Promise<ProgressoB
 
 export async function exportarExcel(busca: BuscaRequest, resultado: BuscaResponse): Promise<void> {
   // Envia os resultados já buscados — não refaz o scraping (instantâneo). Os
-  // filtros e o referencial MRV vão junto para o cabeçalho e a aba CONFIG.
+  // filtros e o preço de referência vão junto para o cabeçalho e a aba CONFIG.
   const response = await api.post(
     '/api/exportar',
     {
       cidade: busca.cidade,
       preco_m2_medio: resultado.preco_m2_medio,
       empreendimentos: resultado.empreendimentos,
-      preco_m2_mrv: resultado.preco_m2_mrv,
+      preco_m2_ref: resultado.preco_m2_ref,
       preco_min: busca.preco_min,
       preco_max: busca.preco_max,
       quartos: busca.quartos,
@@ -169,8 +169,8 @@ export async function buscarEvolucaoBairros(
   return data
 }
 
-export async function cadastrarReferencialMRV(dados: ReferencialMRVInput): Promise<void> {
-  await api.post('/api/mrv/referencial', null, {
+export async function cadastrarReferencial(dados: ReferencialInput): Promise<void> {
+  await api.post('/api/referencial', null, {
     params: {
       cidade: dados.cidade,
       produto: dados.produto,
@@ -180,11 +180,11 @@ export async function cadastrarReferencialMRV(dados: ReferencialMRVInput): Promi
   })
 }
 
-export async function consultarReferencialMRV(
+export async function consultarReferencial(
   cidade: string,
   quartos?: number,
-): Promise<ReferencialMRVResponse> {
-  const { data } = await api.get<ReferencialMRVResponse>('/api/mrv/referencial', {
+): Promise<ReferencialResponse> {
+  const { data } = await api.get<ReferencialResponse>('/api/referencial', {
     params: { cidade, quartos },
   })
   return data

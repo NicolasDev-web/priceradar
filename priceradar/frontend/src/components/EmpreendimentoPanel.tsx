@@ -18,8 +18,8 @@ import { NIVEL_INFO, SeloLancamento, SeloNivel, tituloGrupo } from './Empreendim
 
 // Mesma duração do HistoricoPanel (`drawer-out` no tailwind.config.ts).
 const DRAWER_EXIT_MS = 180
-const COR_LINHA = '#0B5A42'
-const COR_PONTO = '#0D6B4F'
+const COR_LINHA = '#4F46E5'
+const COR_PONTO = '#6366F1'
 
 /** O que abrir: um grupo da busca (pelo id) ou uma procura por nome/endereço. */
 export type PedidoDossie =
@@ -61,38 +61,38 @@ function LinhaAnuncio({ a }: { a: AnuncioDossie }) {
   const cfg = PORTAL_CONFIG[a.portal]
   const variacao = pct(a.variacao_vs_grupo_pct)
   return (
-    <li className={`flex items-start gap-3 py-2.5 border-b border-mrv-border/40 last:border-0 ${a.ativo ? '' : 'opacity-60'}`}>
+    <li className={`flex items-start gap-3 py-2.5 border-b border-brand-border/40 last:border-0 ${a.ativo ? '' : 'opacity-60'}`}>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5 flex-wrap mb-1">
-          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${cfg?.color ?? 'bg-mrv-surface-2 text-mrv-text-muted'}`}>
+          <span className={`text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${cfg?.color ?? 'bg-brand-surface-2 text-brand-text-muted'}`}>
             {LABEL_PORTAL(a.portal)}
           </span>
           {!a.ativo && (
-            <span className="text-[10px] text-mrv-text-dim" title="Não apareceu na coleta mais recente deste portal neste bairro">
+            <span className="text-[10px] text-brand-text-dim" title="Não apareceu na coleta mais recente deste portal neste bairro">
               fora do ar desde {dataCurta(a.ultima_vez)}
             </span>
           )}
           {a.motivo && (
-            <span className="text-[10px] text-mrv-text-dim">· {ROTULO_MOTIVO[a.motivo]}</span>
+            <span className="text-[10px] text-brand-text-dim">· {ROTULO_MOTIVO[a.motivo]}</span>
           )}
         </div>
-        <p className="text-[11px] text-mrv-text-muted line-clamp-1" title={a.nome_anuncio ?? ''}>{a.nome_anuncio}</p>
-        <p className="text-[10px] text-mrv-text-dim mt-0.5">
+        <p className="text-[11px] text-brand-text-muted line-clamp-1" title={a.nome_anuncio ?? ''}>{a.nome_anuncio}</p>
+        <p className="text-[10px] text-brand-text-dim mt-0.5">
           {Math.round(a.area_m2)} m²{a.quartos != null && ` · ${a.quartos} qto${a.quartos === 1 ? '' : 's'}`}
           {' · '}{formatarMoeda(a.preco)}
           {a.bairro && ` · ${a.bairro}`}
           {' · visto em '}{dataCurta(a.primeira_vez)}
         </p>
         {a.evidencias?.length > 0 && (
-          <ul className="mt-1 text-[10px] text-mrv-text-muted space-y-0.5">
+          <ul className="mt-1 text-[10px] text-brand-text-muted space-y-0.5">
             {a.evidencias.map(e => <li key={e}>• {e}</li>)}
           </ul>
         )}
       </div>
       <div className="text-right flex-shrink-0">
-        <p className="font-data font-bold text-mrv-text text-sm">{formatarMoeda(a.preco_m2)}</p>
+        <p className="font-data font-bold text-brand-text text-sm">{formatarMoeda(a.preco_m2)}</p>
         {variacao && (
-          <p className={`text-[10px] font-semibold ${a.variacao_vs_grupo_pct! < 0 ? 'text-mrv-price-low' : 'text-mrv-price-high'}`}
+          <p className={`text-[10px] font-semibold ${a.variacao_vs_grupo_pct! < 0 ? 'text-brand-price-low' : 'text-brand-price-high'}`}
              title="Diferença para a mediana do prédio">
             {variacao} vs prédio
           </p>
@@ -101,7 +101,7 @@ function LinhaAnuncio({ a }: { a: AnuncioDossie }) {
           href={a.url_anuncio}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-0.5 text-[10px] text-mrv-text-muted hover:text-mrv-text mt-1"
+          className="inline-flex items-center gap-0.5 text-[10px] text-brand-text-muted hover:text-brand-text mt-1"
         >
           abrir <ExternalLink size={9} />
         </a>
@@ -112,10 +112,10 @@ function LinhaAnuncio({ a }: { a: AnuncioDossie }) {
 
 function Estatistica({ rotulo, valor, detalhe }: { rotulo: string; valor: string; detalhe?: string | null }) {
   return (
-    <div className="bg-mrv-surface-2/40 border border-mrv-border rounded-card px-3 py-2.5">
-      <p className="text-[10px] font-semibold text-mrv-text-dim uppercase tracking-[0.1em] mb-1">{rotulo}</p>
-      <p className="font-data font-bold text-mrv-text text-base leading-none">{valor}</p>
-      {detalhe && <p className="text-[10px] text-mrv-text-muted mt-1">{detalhe}</p>}
+    <div className="bg-brand-surface-2/40 border border-brand-border rounded-card px-3 py-2.5">
+      <p className="text-[10px] font-semibold text-brand-text-dim uppercase tracking-[0.1em] mb-1">{rotulo}</p>
+      <p className="font-data font-bold text-brand-text text-base leading-none">{valor}</p>
+      {detalhe && <p className="text-[10px] text-brand-text-muted mt-1">{detalhe}</p>}
     </div>
   )
 }
@@ -129,10 +129,10 @@ function TooltipSerie({ active, payload }: PropsTooltip) {
   if (!active || !payload?.length) return null
   const p = payload[0].payload
   return (
-    <div className="rounded-panel border border-mrv-border bg-mrv-surface-2 px-3 py-2 text-[11px] text-mrv-text shadow-card">
-      <div className="mb-1 text-mrv-text-muted">{descricaoSemana(p.semana)}</div>
+    <div className="rounded-panel border border-brand-border bg-brand-surface-2 px-3 py-2 text-[11px] text-brand-text shadow-card">
+      <div className="mb-1 text-brand-text-muted">{descricaoSemana(p.semana)}</div>
       <div className="font-data font-semibold">{formatarMoeda(p.preco_m2_mediana)}/m²</div>
-      <div className={`mt-0.5 text-[10px] ${p.pouco_confiavel ? 'text-amber-300/90' : 'text-mrv-text-muted'}`}>
+      <div className={`mt-0.5 text-[10px] ${p.pouco_confiavel ? 'text-amber-300/90' : 'text-brand-text-muted'}`}>
         Mediana de {p.n} anúncio{p.n === 1 ? '' : 's'} vistos nessa semana
         {p.pouco_confiavel ? ' · poucos anúncios, o valor pode oscilar mais' : ''}
       </div>
@@ -143,7 +143,7 @@ function TooltipSerie({ active, payload }: PropsTooltip) {
 function Serie({ dados }: { dados: DossieEmpreendimento }) {
   if (dados.serie.length < 2) {
     return (
-      <p className="text-[11px] text-mrv-text-dim">
+      <p className="text-[11px] text-brand-text-dim">
         Evolução aparece a partir de duas semanas com coleta deste prédio.
       </p>
     )
@@ -153,9 +153,9 @@ function Serie({ dados }: { dados: DossieEmpreendimento }) {
     <div className="h-36">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={pontos} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
-          <CartesianGrid stroke="#1f3a2d" strokeDasharray="3 3" vertical={false} />
-          <XAxis dataKey="semana_fmt" tick={{ fontSize: 10, fill: '#8aa597' }} tickLine={false} axisLine={false} />
-          <YAxis tickFormatter={formatarMoeda} tick={{ fontSize: 10, fill: '#8aa597' }} tickLine={false} axisLine={false} width={72} tickCount={3} domain={['dataMin - 200', 'dataMax + 200']} />
+          <CartesianGrid stroke="#2A334D" strokeDasharray="3 3" vertical={false} />
+          <XAxis dataKey="semana_fmt" tick={{ fontSize: 10, fill: '#8A93AD' }} tickLine={false} axisLine={false} />
+          <YAxis tickFormatter={formatarMoeda} tick={{ fontSize: 10, fill: '#8A93AD' }} tickLine={false} axisLine={false} width={72} tickCount={3} domain={['dataMin - 200', 'dataMax + 200']} />
           <Tooltip content={<TooltipSerie />} />
           <Line type="linear" dataKey="preco_m2_mediana" stroke={COR_LINHA} strokeWidth={2}
                 dot={{ r: 3, fill: COR_PONTO }} isAnimationActive={false} />
@@ -220,18 +220,18 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
     <div
       role="dialog"
       aria-label={`Dossiê: ${titulo}`}
-      className={`fixed inset-y-0 right-0 w-full max-w-lg bg-mrv-surface border-l border-mrv-border z-40 flex flex-col shadow-[-4px_0_32px_rgba(0,0,0,0.5)] ${
+      className={`fixed inset-y-0 right-0 w-full max-w-lg bg-brand-surface border-l border-brand-border z-40 flex flex-col shadow-[-4px_0_32px_rgba(0,0,0,0.5)] ${
         isOpen ? 'motion-safe:animate-drawer-in' : 'motion-safe:animate-drawer-out'
       }`}
     >
-      <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-mrv-border">
+      <div className="flex items-start justify-between gap-3 px-5 py-4 border-b border-brand-border">
         <div className="flex items-start gap-2 min-w-0">
-          <Building2 size={15} className="text-mrv-text-muted mt-0.5 flex-shrink-0" />
+          <Building2 size={15} className="text-brand-text-muted mt-0.5 flex-shrink-0" />
           <div className="min-w-0">
-            <h2 className="font-bold text-sm tracking-tight text-mrv-text line-clamp-2">{titulo}</h2>
-            {g?.nome && g.endereco && <p className="text-[11px] text-mrv-text-muted mt-0.5">{g.endereco}</p>}
+            <h2 className="font-bold text-sm tracking-tight text-brand-text line-clamp-2">{titulo}</h2>
+            {g?.nome && g.endereco && <p className="text-[11px] text-brand-text-muted mt-0.5">{g.endereco}</p>}
             {g?.bairro && (
-              <p className="text-[11px] text-mrv-text-dim flex items-center gap-0.5 mt-0.5"><MapPin size={9} />{g.bairro}</p>
+              <p className="text-[11px] text-brand-text-dim flex items-center gap-0.5 mt-0.5"><MapPin size={9} />{g.bairro}</p>
             )}
           </div>
         </div>
@@ -239,7 +239,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
           type="button"
           onClick={onFechar}
           aria-label="Fechar"
-          className="text-mrv-text-dim hover:text-mrv-text transition-colors p-1 rounded hover:bg-mrv-surface-2"
+          className="text-brand-text-dim hover:text-brand-text transition-colors p-1 rounded hover:bg-brand-surface-2"
         >
           <X size={16} />
         </button>
@@ -247,7 +247,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
 
       <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
         {carregando && (
-          <p className="text-sm text-mrv-text-muted">
+          <p className="text-sm text-brand-text-muted">
             {coletar ? 'Coletando anúncios no bairro e procurando — pode levar um minuto…' : 'Carregando o histórico…'}
           </p>
         )}
@@ -256,9 +256,9 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
         {dados && !carregando && (
           <>
             {dados.alvo && dados.alvo.endereco && (
-              <p className="text-[11px] text-mrv-text-muted">
+              <p className="text-[11px] text-brand-text-muted">
                 {dados.alvo.endereco_encontrado
-                  ? <>Endereço no mapa: <span className="text-mrv-text">{dados.alvo.endereco_encontrado}</span>
+                  ? <>Endereço no mapa: <span className="text-brand-text">{dados.alvo.endereco_encontrado}</span>
                       {!dados.alvo.geocodificacao_precisa && ' — só a rua foi localizada; a busca pelo ponto no mapa não foi usada.'}</>
                   : 'O endereço não foi localizado no mapa; comparado só como texto.'}
               </p>
@@ -279,16 +279,16 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
             )}
 
             {dados.referencia_oficial && (
-              <div className="bg-mrv-surface-2/40 border border-mrv-border rounded-card px-3 py-2.5 text-[11px]">
-                <p className="text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-1">Referência oficial · {dados.referencia_oficial.fonte}</p>
-                <p className="font-semibold text-mrv-text">{dados.referencia_oficial.nome}</p>
+              <div className="bg-brand-surface-2/40 border border-brand-border rounded-card px-3 py-2.5 text-[11px]">
+                <p className="text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-1">Referência oficial · {dados.referencia_oficial.fonte}</p>
+                <p className="font-semibold text-brand-text">{dados.referencia_oficial.nome}</p>
                 {(dados.referencia_oficial.endereco || dados.referencia_oficial.bairro) && (
-                  <p className="text-mrv-text-muted mt-0.5">{[dados.referencia_oficial.endereco, dados.referencia_oficial.bairro].filter(Boolean).join(' · ')}</p>
+                  <p className="text-brand-text-muted mt-0.5">{[dados.referencia_oficial.endereco, dados.referencia_oficial.bairro].filter(Boolean).join(' · ')}</p>
                 )}
-                <a href={dados.referencia_oficial.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-mrv-text-muted hover:text-mrv-text mt-1">
+                <a href={dados.referencia_oficial.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-brand-text-muted hover:text-brand-text mt-1">
                   fonte de identidade <ExternalLink size={9} />
                 </a>
-                <p className="text-[10px] text-mrv-text-dim mt-1">Não participa do cálculo de preço.</p>
+                <p className="text-[10px] text-brand-text-dim mt-1">Não participa do cálculo de preço.</p>
               </div>
             )}
 
@@ -305,7 +305,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                   <SeloNivel grupo={g} />
                   <SeloLancamento valor={g.eh_lancamento} />
                   {g.construtora && (
-                    <span className="text-[10px] font-medium text-mrv-text-muted bg-mrv-surface-2/60 px-2 py-0.5 rounded-full">{g.construtora}</span>
+                    <span className="text-[10px] font-medium text-brand-text-muted bg-brand-surface-2/60 px-2 py-0.5 rounded-full">{g.construtora}</span>
                   )}
                 </div>
 
@@ -334,7 +334,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                   />
                 </div>
                 {dados.resumo_vinculos && (
-                  <p className="text-[11px] text-mrv-text-muted">
+                  <p className="text-[11px] text-brand-text-muted">
                     A mediana usa {dados.resumo_vinculos.participam_mediana} anúncios: {dados.resumo_vinculos.direto} diretos e {dados.resumo_vinculos.corroborado} corroborados. Possíveis correspondências ficam fora.
                   </p>
                 )}
@@ -345,29 +345,29 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                 )}
 
                 <section>
-                  <h3 className="text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-2">Evolução (mediana semanal)</h3>
+                  <h3 className="text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-2">Evolução (mediana semanal)</h3>
                   <Serie dados={dados} />
                 </section>
 
                 <section>
-                  <h3 className="text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-1">
+                  <h3 className="text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-1">
                     Correspondência direta ({diretos.length})
                   </h3>
                   <ul>{diretos.map(a => <LinhaAnuncio key={a.url_anuncio} a={a} />)}</ul>
                 </section>
                 {corroborados.length > 0 && (
                   <section>
-                    <h3 className="text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-1">
+                    <h3 className="text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-1">
                       Correspondência corroborada ({corroborados.length})
                     </h3>
-                    <p className="text-[10px] text-mrv-text-dim mb-1">Evidências complementares convergem para o mesmo empreendimento; estes anúncios participam da mediana.</p>
+                    <p className="text-[10px] text-brand-text-dim mb-1">Evidências complementares convergem para o mesmo empreendimento; estes anúncios participam da mediana.</p>
                     <ul>{corroborados.map(a => <LinhaAnuncio key={a.url_anuncio} a={a} />)}</ul>
                   </section>
                 )}
               </>
             ) : (
-              <div className="text-sm text-mrv-text-muted space-y-2">
-                <p className="text-mrv-text font-semibold">Nenhum anúncio confirmado para este empreendimento.</p>
+              <div className="text-sm text-brand-text-muted space-y-2">
+                <p className="text-brand-text font-semibold">Nenhum anúncio confirmado para este empreendimento.</p>
                 <p className="text-[12px]">
                   Procurado em {dados.total_historico ?? 0} anúncios já coletados na cidade. Tente:
                 </p>
@@ -381,7 +381,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
 
             {dados.sugestoes && dados.sugestoes.length > 0 && (
               <section>
-                <h3 className="text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] mb-2">
+                <h3 className="text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] mb-2">
                   {g ? 'Outros prédios próximos do que foi digitado' : 'Prédios encontrados com o que foi digitado'}
                 </h3>
                 <ul className="space-y-1.5">
@@ -390,15 +390,15 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                       <button
                         type="button"
                         onClick={() => onAbrirGrupo(s)}
-                        className="w-full text-left flex items-center justify-between gap-2 bg-mrv-surface-2/40 border border-mrv-border rounded-card px-3 py-2 hover:border-mrv-green transition-colors"
+                        className="w-full text-left flex items-center justify-between gap-2 bg-brand-surface-2/40 border border-brand-border rounded-card px-3 py-2 hover:border-brand-primary transition-colors"
                       >
                         <span className="min-w-0">
-                          <span className="block text-[12px] text-mrv-text font-semibold truncate">{tituloGrupo(s)}</span>
-                          <span className="block text-[10px] text-mrv-text-dim">
+                          <span className="block text-[12px] text-brand-text font-semibold truncate">{tituloGrupo(s)}</span>
+                          <span className="block text-[10px] text-brand-text-dim">
                             {s.n_anuncios} anúncios · {s.area_min != null && `${Math.round(s.area_min)}–${Math.round(s.area_max ?? s.area_min)} m² · `}{s.bairro}
                           </span>
                         </span>
-                        <span className="font-data font-bold text-[12px] text-mrv-text whitespace-nowrap">{formatarMoeda(s.preco_m2_mediana)}/m²</span>
+                        <span className="font-data font-bold text-[12px] text-brand-text whitespace-nowrap">{formatarMoeda(s.preco_m2_mediana)}/m²</span>
                       </button>
                     </li>
                   ))}
@@ -411,7 +411,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                 <button
                   type="button"
                   onClick={() => setVerProvaveis(v => !v)}
-                  className="flex items-center gap-1 text-[10px] font-bold text-mrv-text-dim uppercase tracking-[0.1em] hover:text-mrv-text"
+                  className="flex items-center gap-1 text-[10px] font-bold text-brand-text-dim uppercase tracking-[0.1em] hover:text-brand-text"
                   aria-expanded={verProvaveis}
                 >
                   <ChevronDown size={12} className={`transition-transform ${verProvaveis ? '' : '-rotate-90'}`} />
@@ -419,7 +419,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
                 </button>
                 {verProvaveis && (
                   <>
-                    <p className="text-[10px] text-mrv-text-dim mt-1">
+                    <p className="text-[10px] text-brand-text-dim mt-1">
                       Fora do preço: anúncios sustentados por um único sinal ou com conflito explícito de identidade/localização.
                     </p>
                     <ul>{dados.provaveis.map(a => <LinhaAnuncio key={a.url_anuncio} a={a} />)}</ul>
@@ -432,7 +432,7 @@ export function EmpreendimentoPanel({ isOpen, cidade, pedido, precoM2Referencia,
               <button
                 type="button"
                 onClick={() => setColetar(true)}
-                className="flex items-center gap-1.5 text-xs font-semibold text-mrv-orange border border-mrv-orange/40 px-3 py-2 rounded-card hover:bg-mrv-orange hover:text-white transition-colors"
+                className="flex items-center gap-1.5 text-xs font-semibold text-brand-accent border border-brand-accent/40 px-3 py-2 rounded-card hover:bg-brand-accent hover:text-white transition-colors"
                 title="Roda uma busca normal nos portais, no bairro do empreendimento, e procura de novo"
               >
                 <RefreshCw size={12} />

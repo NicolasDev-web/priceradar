@@ -86,10 +86,10 @@ def extrair_cidade_estado(cidade_str: str) -> tuple[str, str]:
     return cidade, estado
 
 
-def calcular_variacao_mrv(preco_m2: float, preco_m2_mrv: float | None) -> float | None:
-    if preco_m2_mrv is None or preco_m2_mrv == 0:
+def calcular_variacao_ref(preco_m2: float, preco_m2_ref: float | None) -> float | None:
+    if preco_m2_ref is None or preco_m2_ref == 0:
         return None
-    return round(((preco_m2 - preco_m2_mrv) / preco_m2_mrv) * 100, 1)
+    return round(((preco_m2 - preco_m2_ref) / preco_m2_ref) * 100, 1)
 
 
 def _gerar_mock_data(request: BuscaRequest) -> list[dict]:
@@ -100,7 +100,7 @@ def _gerar_mock_data(request: BuscaRequest) -> list[dict]:
         "Vivace Residence", "Gran Club", "Alpha Premium", "Morada Nova",
         "Portal do Sol", "Reserva Verde",
     ]
-    construtoras = ["MRV", "Cyrela", "Direcional", "Tenda", "Even", "Tegra"]
+    construtoras = ["Cyrela", "Direcional", "Tenda", "Even", "Tegra", "Cury"]
     bairros = ["Centro", "Bela Vista", "Boa Viagem", "Meireles", "Pituba", "Pinheiros"]
     portais = ["vivareal", "zapimoveis", "olx"]
     resultado = []
@@ -198,21 +198,21 @@ def completar_resposta_do_cache(resposta: BuscaResponse, request: BuscaRequest) 
 
 
 async def executar_busca(
-    request: BuscaRequest, preco_m2_mrv: float | None = None, job_id: str | None = None
+    request: BuscaRequest, preco_m2_ref: float | None = None, job_id: str | None = None
 ) -> BuscaResponse:
     """Fina camada sobre `_executar_busca_interna` só para garantir que o job
     de progresso feche mesmo se algo depois do scraping (validação, dedup)
     levantar exceção — senão o polling do frontend ficaria esperando um job
     que nunca termina."""
     try:
-        return await _executar_busca_interna(request, preco_m2_mrv, job_id)
+        return await _executar_busca_interna(request, preco_m2_ref, job_id)
     finally:
         if job_id:
             jobs.marcar_concluido(job_id)
 
 
 async def _executar_busca_interna(
-    request: BuscaRequest, preco_m2_mrv: float | None, job_id: str | None
+    request: BuscaRequest, preco_m2_ref: float | None, job_id: str | None
 ) -> BuscaResponse:
     inicio = time.time()
     contagem_por_portal: dict[str, int] = {}
@@ -382,10 +382,10 @@ async def _executar_busca_interna(
     else:
         raw_unicos = raw_unicos_url
 
-    # Enriquece com variação MRV
+    # Enriquece com variação vs. referência
     for item in raw_unicos:
-        item['preco_m2_mrv'] = preco_m2_mrv
-        item['variacao_mrv_pct'] = calcular_variacao_mrv(item['preco_m2'], preco_m2_mrv)
+        item['preco_m2_ref'] = preco_m2_ref
+        item['variacao_ref_pct'] = calcular_variacao_ref(item['preco_m2'], preco_m2_ref)
 
     # Refinamento RF: imputação + remoção de outliers (Agente 3)
     if RF_REFINER_HABILITADO and raw_unicos:
@@ -452,7 +452,7 @@ async def _executar_busca_interna(
         return BuscaResponse(
             total=0, preco_m2_medio=0.0, preco_m2_mediana=0.0,
             preco_m2_min=0.0, preco_m2_max=0.0,
-            preco_m2_mrv=preco_m2_mrv, empreendimentos=[], tempo_coleta_segundos=tempo,
+            preco_m2_ref=preco_m2_ref, empreendimentos=[], tempo_coleta_segundos=tempo,
             diagnostico=diagnostico,
         )
 
@@ -464,7 +464,7 @@ async def _executar_busca_interna(
         preco_m2_mediana=round(statistics.median(precos_m2), 2),
         preco_m2_min=precos_m2[0],
         preco_m2_max=precos_m2[-1],
-        preco_m2_mrv=preco_m2_mrv,
+        preco_m2_ref=preco_m2_ref,
         empreendimentos=empreendimentos,
         tempo_coleta_segundos=tempo,
         diagnostico=diagnostico,
