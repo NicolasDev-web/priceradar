@@ -92,3 +92,7 @@ The tests run offline, against fixtures and fake clients. The frontend has no au
 - **Incomplete data.** Many listings lack a street number, coordinates or development name, so building grouping is partial and some positions are approximated by the neighborhood center.
 - **Heuristics.** Deduplication and outlier removal can be wrong in both directions; there is no labeled dataset measuring their accuracy.
 - **No user accounts.** The app has no login of its own. Do not expose it to the internet without authentication in front of it (the provided Caddy setup adds basic auth).
+
+## Author
+
+Designed and built by [Nicolas Santos](https://github.com/NicolasDev-web).
