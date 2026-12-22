@@ -13,20 +13,20 @@ export function ResumoMudancas({ comparacao }: { comparacao: ComparacaoBusca }) 
     [novos, novos === 1 ? 'novo' : 'novos', 'text-sky-300'],
     [baixaram, baixaram === 1 ? 'baixou de preço' : 'baixaram de preço', 'text-emerald-300'],
     [subiram, subiram === 1 ? 'subiu de preço' : 'subiram de preço', 'text-orange-300'],
-    [sairam, sairam === 1 ? 'saiu do ar' : 'saíram do ar', 'text-mrv-text-muted'],
+    [sairam, sairam === 1 ? 'saiu do ar' : 'saíram do ar', 'text-brand-text-muted'],
   ]
   const comMudanca = partes.filter(([n]) => n > 0)
 
   return (
-    <div className="flex items-center gap-2 flex-wrap bg-mrv-surface border border-mrv-border rounded-card px-4 py-2.5 mb-4 text-[12px] text-mrv-text-muted">
-      <History size={13} className="text-mrv-text-dim" />
+    <div className="flex items-center gap-2 flex-wrap bg-brand-surface border border-brand-border rounded-card px-4 py-2.5 mb-4 text-[12px] text-brand-text-muted">
+      <History size={13} className="text-brand-text-dim" />
       <span>Desde a última busca igual ({data}):</span>
       {comMudanca.length === 0 ? (
-        <span className="text-mrv-text">nada mudou.</span>
+        <span className="text-brand-text">nada mudou.</span>
       ) : (
         comMudanca.map(([n, rotulo, cor], i) => (
           <span key={rotulo}>
-            {i > 0 && <span className="text-mrv-text-dim mr-2">·</span>}
+            {i > 0 && <span className="text-brand-text-dim mr-2">·</span>}
             <span className={`font-data font-semibold ${cor}`}>{n}</span> {rotulo}
           </span>
         ))

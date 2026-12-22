@@ -5,28 +5,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        mrv: {
+        brand: {
           // Brand primário
-          green: '#0B5A42',
-          'green-light': '#0D6B4F',
-          'green-dark': '#083D2D',
-          orange: '#F39200',
-          'orange-light': '#F5A623',
-          'orange-dark': '#D97F00',
+          primary: '#4F46E5',
+          'primary-light': '#6366F1',
+          'primary-dark': '#3730A3',
+          accent: '#8B5CF6',
+          'accent-light': '#A78BFA',
+          'accent-dark': '#7C3AED',
           // Superfícies dark
-          base: '#070F0B',        // fundo principal — preto com toque verde profundo
-          surface: '#0D1F17',     // cards, painéis
-          'surface-2': '#142B1E', // hover, borda elevada
-          'surface-3': '#1C3828', // hover mais pronunciado
-          border: '#1A3D2C',      // bordas e separadores
-          'border-bright': '#2A5940', // bordas em foco
+          base: '#0B0E17',        // fundo principal
+          surface: '#121726',     // cards, painéis
+          'surface-2': '#1A2033', // hover, borda elevada
+          'surface-3': '#232B42', // hover mais pronunciado
+          border: '#2A334D',      // bordas e separadores
+          'border-bright': '#3D4A6E', // bordas em foco
           // Texto sobre dark
-          text: '#DFF0E8',        // texto principal (off-white com toque verde frio)
-          'text-muted': '#6B9E88', // labels secundários
-          'text-dim': '#3D6B55',  // texto de baixa hierarquia
+          text: '#E6E9F2',        // texto principal
+          'text-muted': '#8A93AD', // labels secundários
+          'text-dim': '#5A6480',  // texto de baixa hierarquia
           // Semânticos de preço
-          'price-low': '#34D399',     // abaixo da média — verde esmeralda
-          'price-mid': '#F39200',     // na média — laranja MRV
+          'price-low': '#34D399',     // abaixo da média
+          'price-mid': '#EAB308',     // na média — amarelo
           'price-high': '#F87171',    // acima da média — vermelho suave
           // Acento técnico — cyan frio para dados numéricos
           'data-cyan': '#22D3EE',
@@ -49,20 +49,20 @@ const config: Config = {
         sm: '4px',
       },
       boxShadow: {
-        card: '0 1px 4px rgba(0,0,0,0.5), 0 0 0 1px rgba(26,61,44,0.4)',
-        'card-hover': '0 4px 20px rgba(0,0,0,0.6), 0 0 0 1px rgba(11,90,66,0.6)',
+        card: '0 1px 4px rgba(0,0,0,0.5), 0 0 0 1px rgba(42,51,77,0.4)',
+        'card-hover': '0 4px 20px rgba(0,0,0,0.6), 0 0 0 1px rgba(79,70,229,0.6)',
         'card-green': '0 0 0 1px rgba(52,211,153,0.25), 0 4px 20px rgba(52,211,153,0.05)',
         'card-red': '0 0 0 1px rgba(248,113,113,0.25), 0 4px 20px rgba(248,113,113,0.05)',
         kpi: '0 2px 8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.03)',
-        'kpi-hero': '0 4px 24px rgba(11,90,66,0.3), inset 0 1px 0 rgba(255,255,255,0.06)',
-        glow: '0 0 20px rgba(11,90,66,0.4)',
+        'kpi-hero': '0 4px 24px rgba(79,70,229,0.3), inset 0 1px 0 rgba(255,255,255,0.06)',
+        glow: '0 0 20px rgba(79,70,229,0.4)',
       },
       backgroundImage: {
-        'mrv-gradient': 'linear-gradient(135deg, #0B5A42 0%, #1a7a5c 60%, #F39200 100%)',
-        'mrv-gradient-subtle': 'linear-gradient(135deg, #0B5A42 0%, #0D6B4F 100%)',
-        'surface-gradient': 'linear-gradient(180deg, #0D1F17 0%, #0A1810 100%)',
-        'scanline': 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(11,90,66,0.04) 2px, rgba(11,90,66,0.04) 4px)',
-        'dot-grid': 'radial-gradient(circle, rgba(11,90,66,0.25) 1px, transparent 1px)',
+        'brand-gradient': 'linear-gradient(135deg, #4F46E5 0%, #6366F1 60%, #8B5CF6 100%)',
+        'brand-gradient-subtle': 'linear-gradient(135deg, #4F46E5 0%, #6366F1 100%)',
+        'surface-gradient': 'linear-gradient(180deg, #121726 0%, #0E121F 100%)',
+        'scanline': 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(79,70,229,0.04) 2px, rgba(79,70,229,0.04) 4px)',
+        'dot-grid': 'radial-gradient(circle, rgba(79,70,229,0.25) 1px, transparent 1px)',
       },
       backgroundSize: {
         'dot-grid': '20px 20px',
@@ -124,9 +124,9 @@ const config: Config = {
           to: { opacity: '0' },
         },
         kpiFlash: {
-          '0%': { boxShadow: '0 0 0 0 rgba(243,146,0,0)' },
-          '30%': { boxShadow: '0 0 0 3px rgba(243,146,0,0.35)' },
-          '100%': { boxShadow: '0 0 0 0 rgba(243,146,0,0)' },
+          '0%': { boxShadow: '0 0 0 0 rgba(139,92,246,0)' },
+          '30%': { boxShadow: '0 0 0 3px rgba(139,92,246,0.35)' },
+          '100%': { boxShadow: '0 0 0 0 rgba(139,92,246,0)' },
         },
       },
     },

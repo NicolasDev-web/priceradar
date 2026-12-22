@@ -190,18 +190,18 @@ export function Mapa({ empreendimentos, precoM2Medio, semLocalizacao, comCoorden
     // formulário de referencial (z-50), que são fixed.
     <section className="isolate mt-6">
       <div className="mb-3 flex items-center justify-between gap-3 flex-wrap">
-        <h2 className="text-[11px] font-bold text-mrv-text-dim uppercase tracking-[0.1em]">
+        <h2 className="text-[11px] font-bold text-brand-text-dim uppercase tracking-[0.1em]">
           Mapa de anúncios
         </h2>
-        <p className="text-[11px] text-mrv-text-dim font-data">
-          <span className="text-mrv-text-muted">{noMapa}</span> de {empreendimentos.length} no mapa
+        <p className="text-[11px] text-brand-text-dim font-data">
+          <span className="text-brand-text-muted">{noMapa}</span> de {empreendimentos.length} no mapa
           {exatos > 0 && <> · {exatos} no endereço</>}
           {estimados > 0 && <> · {estimados} no centro do bairro</>}
           {semLocalizacao > 0 && <> · {semLocalizacao} sem localização</>}
         </p>
       </div>
 
-      <div className="relative rounded-card overflow-hidden border border-mrv-border">
+      <div className="relative rounded-card overflow-hidden border border-brand-border">
         <MapContainer
           // O mapa fica no meio de uma página longa: sequestrar a roda do
           // mouse para dar zoom seria hostil. Zoom pelos botões e duplo clique.
@@ -298,15 +298,15 @@ function PopupGrupo({ grupo, precoM2Medio }: { grupo: Grupo; precoM2Medio: numbe
   return (
     <div className="min-w-[200px]">
       <div className="flex items-center gap-1.5 mb-1.5">
-        <MapPin size={12} className="text-mrv-text-muted flex-shrink-0" />
+        <MapPin size={12} className="text-brand-text-muted flex-shrink-0" />
         <span className="font-semibold text-[12px]">
           {n > 1 ? `${n} anúncios` : bairro || 'Anúncio'}
-          {n > 1 && bairro && <span className="text-mrv-text-muted"> · {bairro}</span>}
+          {n > 1 && bairro && <span className="text-brand-text-muted"> · {bairro}</span>}
         </span>
       </div>
 
       {n > 1 && (
-        <p className="text-[11px] text-mrv-text-muted mb-1.5 font-data">
+        <p className="text-[11px] text-brand-text-muted mb-1.5 font-data">
           Mediana {formatarMoeda(grupo.precoM2Mediano)}/m²
         </p>
       )}
@@ -322,12 +322,12 @@ function PopupGrupo({ grupo, precoM2Medio }: { grupo: Grupo; precoM2Medio: numbe
       )}
 
       {grupo.origem === 'aproximada_portal' && (
-        <p className="text-[10px] text-mrv-text-muted leading-snug mb-2">
+        <p className="text-[10px] text-brand-text-muted leading-snug mb-2">
           Posição aproximada informada pelo portal.
         </p>
       )}
 
-      <ul className="max-h-48 overflow-y-auto divide-y divide-mrv-border/50 -mx-0.5">
+      <ul className="max-h-48 overflow-y-auto divide-y divide-brand-border/50 -mx-0.5">
         {grupo.itens.map(emp => {
           const pct = desvioPercentual(emp.preco_m2, precoM2Medio)
           const { pctColor } = faixaPorPreco(emp.preco_m2, precoM2Medio)
@@ -337,7 +337,7 @@ function PopupGrupo({ grupo, precoM2Medio }: { grupo: Grupo; precoM2Medio: numbe
                 <span className="font-data text-[12px]">{formatarMoeda(emp.preco_m2)}/m²</span>
                 <span className={`font-data text-[10px] ${pctColor}`}>{rotuloDesvio(pct)}</span>
               </div>
-              <div className="flex items-center justify-between gap-2 text-[10px] text-mrv-text-muted">
+              <div className="flex items-center justify-between gap-2 text-[10px] text-brand-text-muted">
                 <span>
                   {formatarMoeda(emp.preco)} · {emp.area_m2}m²
                   {emp.quartos != null && <> · {emp.quartos}q</>}
@@ -346,7 +346,7 @@ function PopupGrupo({ grupo, precoM2Medio }: { grupo: Grupo; precoM2Medio: numbe
                   href={emp.url_anuncio}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-0.5 text-mrv-text-muted hover:text-mrv-text"
+                  className="flex items-center gap-0.5 text-brand-text-muted hover:text-brand-text"
                 >
                   {PORTAL_LABEL[emp.portal] ?? emp.portal}
                   <ExternalLink size={9} />

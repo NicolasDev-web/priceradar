@@ -1,4 +1,4 @@
-"""Paginação em lotes com parada antecipada — F4.3 do PLANO_MELHORIAS.md.
+"""Paginação em lotes com parada antecipada.
 
 Antes, cada scraper disparava TODAS as páginas de uma vez (o ChavesNaMão, 12),
 mesmo quando o inventário acabava na 4ª: as oito seguintes eram requisição

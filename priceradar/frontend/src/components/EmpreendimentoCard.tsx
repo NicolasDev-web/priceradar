@@ -91,7 +91,7 @@ export function EmpreendimentoCard({ grupo: g, precoM2Medio, onAbrir, indice = 0
     // dentro de botão é HTML inválido. O teclado usa o "Ver dossiê" abaixo.
     <div
       onClick={() => onAbrir(g)}
-      className="cursor-pointer text-left bg-mrv-surface border border-mrv-border rounded-card shadow-card hover:shadow-card-hover hover:border-mrv-green/60 transition-all duration-200 overflow-hidden flex group motion-safe:animate-fade-up"
+      className="cursor-pointer text-left bg-brand-surface border border-brand-border rounded-card shadow-card hover:shadow-card-hover hover:border-brand-primary/60 transition-all duration-200 overflow-hidden flex group motion-safe:animate-fade-up"
       style={{ animationDelay: `${Math.min(indice, STAGGER_MAX_INDICE) * STAGGER_STEP_MS}ms` }}
     >
       <div className={`w-1 flex-shrink-0 ${pos.barColor} opacity-80 group-hover:opacity-100 transition-opacity`} />
@@ -103,17 +103,17 @@ export function EmpreendimentoCard({ grupo: g, precoM2Medio, onAbrir, indice = 0
 
         <div className="flex-1 p-4 flex flex-col min-w-0">
           <div className="flex items-start gap-2 mb-2">
-            <Building2 size={14} className="text-mrv-text-dim mt-0.5 flex-shrink-0" />
+            <Building2 size={14} className="text-brand-text-dim mt-0.5 flex-shrink-0" />
             <div className="min-w-0 flex-1">
-              <h3 className="font-bold text-mrv-text text-sm leading-snug line-clamp-1 tracking-tight">{titulo}</h3>
+              <h3 className="font-bold text-brand-text text-sm leading-snug line-clamp-1 tracking-tight">{titulo}</h3>
               {g.nome && g.endereco && (
-                <p className="text-[11px] text-mrv-text-muted line-clamp-1 mt-0.5">{g.endereco}</p>
+                <p className="text-[11px] text-brand-text-muted line-clamp-1 mt-0.5">{g.endereco}</p>
               )}
             </div>
             <button
               type="button"
               onClick={e => { e.stopPropagation(); onAbrir(g) }}
-              className="flex items-center gap-0.5 text-[11px] font-semibold text-mrv-text-muted border border-mrv-border px-2 py-1 rounded-card hover:border-mrv-green hover:text-mrv-text transition-colors whitespace-nowrap flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mrv-green"
+              className="flex items-center gap-0.5 text-[11px] font-semibold text-brand-text-muted border border-brand-border px-2 py-1 rounded-card hover:border-brand-primary hover:text-brand-text transition-colors whitespace-nowrap flex-shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary"
               aria-label={`Ver o dossiê de ${titulo}`}
             >
               Ver dossiê <ChevronRight size={12} />
@@ -124,25 +124,25 @@ export function EmpreendimentoCard({ grupo: g, precoM2Medio, onAbrir, indice = 0
             <SeloNivel grupo={g} />
             <SeloLancamento valor={g.eh_lancamento} />
             {g.construtora && (
-              <span className="text-[10px] font-medium text-mrv-text-muted bg-mrv-surface-2/60 px-2 py-0.5 rounded-full">{g.construtora}</span>
+              <span className="text-[10px] font-medium text-brand-text-muted bg-brand-surface-2/60 px-2 py-0.5 rounded-full">{g.construtora}</span>
             )}
             {g.bairro && (
-              <span className="text-[10px] font-medium text-mrv-text-muted flex items-center gap-0.5">
+              <span className="text-[10px] font-medium text-brand-text-muted flex items-center gap-0.5">
                 <MapPin size={9} />{g.bairro}
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-3 text-[11px] text-mrv-text-muted py-2.5 border-t border-b border-mrv-border/50 mb-3">
+          <div className="flex items-center gap-3 text-[11px] text-brand-text-muted py-2.5 border-t border-b border-brand-border/50 mb-3">
             <span title="A mesma unidade anunciada mais de uma vez conta uma vez">
-              <strong className="text-mrv-text">{g.n_anuncios}</strong> anúncios
+              <strong className="text-brand-text">{g.n_anuncios}</strong> anúncios
               {g.n_unidades !== g.n_anuncios && <> · {g.n_unidades} unidade{g.n_unidades === 1 ? '' : 's'}</>}
             </span>
             {areas && <span>{areas}</span>}
             {quartos && <span>{quartos}</span>}
           </div>
           {g.n_provaveis > 0 && (
-            <p className="-mt-2 mb-3 text-[10px] text-mrv-text-dim"
+            <p className="-mt-2 mb-3 text-[10px] text-brand-text-dim"
                title="Anúncios sem número no mesmo ponto do mapa (ou com o nome deste prédio no mesmo bairro). Aparecem no dossiê, mas não entram no preço.">
               +{g.n_provaveis} provável{g.n_provaveis === 1 ? '' : 'is'} (sem número no anúncio) — fora do preço
             </p>
@@ -150,20 +150,20 @@ export function EmpreendimentoCard({ grupo: g, precoM2Medio, onAbrir, indice = 0
 
           <div className="mt-auto flex items-end justify-between gap-2">
             <div>
-              <p className="text-[10px] text-mrv-text-dim mb-1 tracking-wide">Preço/m² mediano do prédio</p>
+              <p className="text-[10px] text-brand-text-dim mb-1 tracking-wide">Preço/m² mediano do prédio</p>
               <div className="flex items-baseline gap-2 flex-wrap">
-                <span className="font-data font-bold text-mrv-text text-[1.2rem] leading-none" style={{ letterSpacing: '-0.02em' }}>
+                <span className="font-data font-bold text-brand-text text-[1.2rem] leading-none" style={{ letterSpacing: '-0.02em' }}>
                   {formatarMoeda(g.preco_m2_mediana)}
                 </span>
                 <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${pos.pctBg} ${pos.pctColor}`}>{pos.label}</span>
               </div>
               {g.preco_m2_min !== g.preco_m2_max && (
-                <p className="text-[10px] text-mrv-text-dim mt-1">
+                <p className="text-[10px] text-brand-text-dim mt-1">
                   {formatarMoeda(g.preco_m2_min)} a {formatarMoeda(g.preco_m2_max)}
                 </p>
               )}
             </div>
-            <p className="text-[10px] text-mrv-text-dim text-right">{g.portais.map(LABEL_PORTAL).join(' · ')}</p>
+            <p className="text-[10px] text-brand-text-dim text-right">{g.portais.map(LABEL_PORTAL).join(' · ')}</p>
           </div>
         </div>
       </div>

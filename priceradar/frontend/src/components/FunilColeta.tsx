@@ -1,8 +1,8 @@
 /**
  * "Por que vieram só N?" — do bruto coletado ao que aparece na tela.
  *
- * Existe para a F4.6 do PLANO_MELHORIAS.md: só dá para afrouxar uma regra de
- * descarte com número na mão, e até aqui o número morava só na API. Fechado
+ * Existe porque só dá para afrouxar uma regra de descarte com número na mão,
+ * e até aqui o número morava só na API. Fechado
  * por padrão: é para quem vai investigar, não para a leitura do resultado.
  *
  * Duplicata aparece separada das regras de qualidade: o mesmo imóvel em dois
@@ -54,32 +54,32 @@ export function FunilColeta({ diagnostico, exibidos }: Props) {
   const linha = ([motivo, n]: [string, number]) => (
     <li key={motivo} className="flex justify-between gap-4">
       <span>{ROTULOS[motivo] ?? motivo}</span>
-      <span className="font-data text-mrv-text">{n}</span>
+      <span className="font-data text-brand-text">{n}</span>
     </li>
   )
 
   return (
-    <details className="bg-mrv-surface border border-mrv-border rounded-card px-4 py-2.5 mb-4 text-[12px] text-mrv-text-muted group">
+    <details className="bg-brand-surface border border-brand-border rounded-card px-4 py-2.5 mb-4 text-[12px] text-brand-text-muted group">
       <summary className="cursor-pointer select-none flex items-center gap-2 list-none">
-        <Filter size={13} className="text-mrv-text-dim" />
+        <Filter size={13} className="text-brand-text-dim" />
         <span>
-          <span className="font-data text-mrv-text">{diagnostico.total_bruto}</span> coletados →{' '}
-          <span className="font-data text-mrv-text">{exibidos}</span> exibidos
+          <span className="font-data text-brand-text">{diagnostico.total_bruto}</span> coletados →{' '}
+          <span className="font-data text-brand-text">{exibidos}</span> exibidos
           {totalDup > 0 && <> · {totalDup} duplicatas</>}
           {totalRegras > 0 && <> · {totalRegras} descartados por regra</>}
         </span>
-        <span className="ml-auto text-mrv-text-dim group-open:hidden">ver motivos</span>
+        <span className="ml-auto text-brand-text-dim group-open:hidden">ver motivos</span>
       </summary>
       <div className="grid sm:grid-cols-2 gap-x-8 gap-y-3 mt-3 pb-1">
         {regras.length > 0 && (
           <div>
-            <p className="text-[10px] uppercase tracking-[0.1em] text-mrv-text-dim mb-1.5">Regras de qualidade e filtros</p>
+            <p className="text-[10px] uppercase tracking-[0.1em] text-brand-text-dim mb-1.5">Regras de qualidade e filtros</p>
             <ul className="space-y-1">{regras.map(linha)}</ul>
           </div>
         )}
         {duplicatas.length > 0 && (
           <div>
-            <p className="text-[10px] uppercase tracking-[0.1em] text-mrv-text-dim mb-1.5">Duplicatas (não é mercado perdido)</p>
+            <p className="text-[10px] uppercase tracking-[0.1em] text-brand-text-dim mb-1.5">Duplicatas (não é mercado perdido)</p>
             <ul className="space-y-1">{duplicatas.map(linha)}</ul>
           </div>
         )}

@@ -309,7 +309,7 @@ def extrair_construtora(nome_anuncio: str, descricao: str | None) -> str | None:
 
 def _normalizar_construtora(nome: str) -> str:
     """Padroniza capitalização e espaços do nome da construtora."""
-    # Mantém siglas em maiúsculo (MRV, OAS, CBL, etc.)
+    # Mantém siglas em maiúsculo (OAS, CBL, PDG, etc.)
     if nome.upper() == nome and len(nome) <= 5:
         return nome.upper()
     return ' '.join(p.capitalize() for p in nome.strip().split())
@@ -576,7 +576,7 @@ def revisar_empreendimento_gravado(registro: dict) -> dict:
 #
 # Só as fotos que já vêm na página de resultados: buscar a página de detalhe de
 # cada anúncio multiplicaria as requisições, que é o que os portais pontuam
-# como robô. Decisão registrada no PLANO_MELHORIAS.md (F1).
+# como robô.
 
 # Mais que isso não cabe no carrossel de um card e só engorda o cache no banco.
 MAX_FOTOS = 10

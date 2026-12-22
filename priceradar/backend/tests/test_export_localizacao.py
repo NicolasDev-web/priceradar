@@ -6,8 +6,8 @@ garantia:
   lido como endereço);
 - abas de dados rolam como planilha comum (v2 ficou "travada");
 - nenhuma coluna numérica apertada (v2 mostrava #####);
-- só cores da paleta MRV;
-- sem referencial MRV a planilha não quebra.
+- só cores da paleta definida;
+- sem preço de referência a planilha não quebra.
 """
 import io
 import sys
@@ -104,7 +104,7 @@ def test_preco_m2_e_posicao_sao_formulas_ligadas_a_config():
     ws = livro([empreendimento()])["ANUNCIOS"]
     assert celula(ws, "Preço/m²").value.startswith("=")
     assert "FAIXA" in celula(ws, "Posição").value
-    assert "REF_MRV" in celula(ws, "vs. MRV").value
+    assert "REF_PRECO" in celula(ws, "vs. ref.").value
 
 
 def test_link_do_anuncio_e_da_foto():
@@ -122,8 +122,8 @@ def test_bairro_ausente_vira_nao_informado_e_entra_no_ranking():
     assert export.SEM_BAIRRO in [c.value for c in wb["BAIRROS"]["A"]]
 
 
-def test_referencial_mrv_vem_do_contexto_ou_fica_vazio():
-    com = livro([empreendimento()], contexto={"preco_m2_mrv": 6800})["CONFIG"]
+def test_preco_de_referencia_vem_do_contexto_ou_fica_vazio():
+    com = livro([empreendimento()], contexto={"preco_m2_ref": 6800})["CONFIG"]
     assert com["C7"].value == 6800
     sem = livro([empreendimento()])["CONFIG"]
     assert sem["C7"].value in (None, "")
@@ -138,8 +138,8 @@ def test_contexto_aparece_no_resumo():
 
 # ── Paleta da marca ──────────────────────────────────────────────────────────
 
-def test_so_cores_da_paleta_mrv():
-    paleta = {export.VERDE_ESCURO, export.VERDE, export.AMARELO, export.LARANJA, export.BRANCO,
+def test_so_cores_da_paleta():
+    paleta = {export.PRIMARIA, export.VERDE, export.AMARELO, export.LARANJA, export.BRANCO,
               export.VERDE_CLARO, export.AMARELO_CLARO, export.LARANJA_CLARO, export.INPUT_FUNDO}
     wb = livro([empreendimento(id=str(i), preco=p * 60, preco_m2=p) for i, p in enumerate((5_000, 7_000, 9_000))])
     usadas = set()

@@ -2,7 +2,7 @@
 
 Exemplo:
   python -m scripts.diagnosticar_empreendimento --cidade "Fortaleza, CE" \
-    --nome "Parque Marista" --endereco "Rua Conselheiro Tristão, 60"
+    --nome "Parque Aurora" --endereco "Rua das Acácias, 60"
 """
 from __future__ import annotations
 

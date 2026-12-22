@@ -298,7 +298,7 @@ def refinar_com_random_forest(
 
     `descartes`, se vier, recebe a contagem do que saiu por motivo. Sem isso o
     refinador cortava em silêncio e não havia como medir se estava derrubando
-    anúncio bom (F4.6 do PLANO_MELHORIAS.md).
+    anúncio bom.
     """
     total_entrada = len(listings)
 

@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { AlertTriangle, Clock, Download, RefreshCw } from 'lucide-react'
+import { AlertTriangle, Clock, Download, RefreshCw, Radar } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { buscarConcorrentes, exportarExcel } from './api/client'
 import { ComparativoBairros } from './components/ComparativoBairros'
@@ -13,7 +13,7 @@ import { KpiBar } from './components/KpiBar'
 import { LoadingState } from './components/LoadingState'
 import { Mapa } from './components/Mapa'
 import { PriceChart } from './components/PriceChart'
-import { ReferencialMRVForm } from './components/ReferencialMRVForm'
+import { ReferencialForm } from './components/ReferencialForm'
 import { OrdenacaoControle } from './components/OrdenacaoControle'
 import { ResultCard } from './components/ResultCard'
 import { ResumoMudancas } from './components/ResumoMudancas'
@@ -89,7 +89,7 @@ export default function App() {
   const [cidadeDossie, setCidadeDossie] = useState<string | null>(null)
   const [mostrarDossie, setMostrarDossie] = useState(false)
   const [mostrarHistorico, setMostrarHistorico] = useState(false)
-  const [mostrarFormMRV, setMostrarFormMRV] = useState(false)
+  const [mostrarFormRef, setMostrarFormRef] = useState(false)
   const [jobId, setJobId] = useState<string | null>(null)
   const buscaAbortRef = useRef<AbortController | null>(null)
 
@@ -188,34 +188,29 @@ export default function App() {
     setMostrarDossie(true)
   }
 
-  async function handleMRVSalvo() {
-    setMostrarFormMRV(false)
+  async function handleRefSalvo() {
+    setMostrarFormRef(false)
     if (ultimaBusca) {
       await handleBuscar(ultimaBusca)
     }
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-mrv-base font-sans">
+    <div className="min-h-screen flex flex-col bg-brand-base font-sans">
 
       {/* Header */}
-      <header className="bg-mrv-surface border-b border-mrv-border">
+      <header className="bg-brand-surface border-b border-brand-border">
         <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex items-center justify-between">
 
           {/* Logo + nome */}
           <div className="flex items-center gap-3">
-            {/* Sigla MRV estilizada */}
-            <div className="flex items-center gap-px">
-              <div className="w-2.5 h-[18px] bg-mrv-orange rounded-[2px]" />
-              <div className="w-2.5 h-[18px] bg-mrv-text rounded-[2px]" />
-              <div className="w-2.5 h-[18px] bg-mrv-orange rounded-[2px]" />
-            </div>
-            <div className="w-px h-7 bg-mrv-border mx-1" />
+            <Radar size={22} className="text-brand-accent" aria-hidden="true" />
+            <div className="w-px h-7 bg-brand-border mx-1" />
             <div>
-              <h1 className="font-bold text-[17px] leading-none tracking-tight text-mrv-text">
-                Price<span className="text-mrv-orange">Radar</span>
+              <h1 className="font-bold text-[17px] leading-none tracking-tight text-brand-text">
+                Price<span className="text-brand-accent">Radar</span>
               </h1>
-              <p className="text-[10px] text-mrv-text-muted leading-none mt-0.5 tracking-widest uppercase">
+              <p className="text-[10px] text-brand-text-muted leading-none mt-0.5 tracking-widest uppercase">
                 Inteligência Competitiva
               </p>
             </div>
@@ -226,7 +221,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMostrarHistorico(true)}
-              className="flex items-center gap-1.5 text-xs font-medium text-mrv-text-muted hover:text-mrv-text px-3 py-2 rounded-card hover:bg-mrv-surface-2 transition-colors"
+              className="flex items-center gap-1.5 text-xs font-medium text-brand-text-muted hover:text-brand-text px-3 py-2 rounded-card hover:bg-brand-surface-2 transition-colors"
             >
               <Clock size={14} />
               <span className="hidden sm:inline tracking-wide">Histórico</span>
@@ -237,7 +232,7 @@ export default function App() {
                 type="button"
                 onClick={handleExportar}
                 disabled={exportando}
-                className="flex items-center gap-1.5 text-xs font-semibold bg-mrv-orange hover:bg-mrv-orange-dark disabled:opacity-40 text-white px-4 py-2 rounded-card transition-colors"
+                className="flex items-center gap-1.5 text-xs font-semibold bg-brand-accent hover:bg-brand-accent-dark disabled:opacity-40 text-white px-4 py-2 rounded-card transition-colors"
               >
                 <Download size={13} />
                 <span className="hidden sm:inline">{exportando ? 'Exportando...' : 'Exportar Excel'}</span>
@@ -267,24 +262,24 @@ export default function App() {
                  mercado: apresentar uma falha técnica como "não há imóveis"
                  leva o time a conclusões erradas sobre o recorte. */
               coletaFalhou ? (
-                <div className="bg-mrv-surface border border-red-800/50 rounded-panel p-12 text-center">
+                <div className="bg-brand-surface border border-red-800/50 rounded-panel p-12 text-center">
                   <AlertTriangle size={36} className="mx-auto text-red-400 mb-4" />
-                  <p className="text-mrv-text font-semibold text-base mb-1">
+                  <p className="text-brand-text font-semibold text-base mb-1">
                     Falha na coleta — resultado não confiável
                   </p>
-                  <p className="text-mrv-text-muted text-sm mb-5 max-w-md mx-auto leading-relaxed">
-                    Nenhuma fonte respondeu. Isto <strong className="text-mrv-text">não</strong> significa
+                  <p className="text-brand-text-muted text-sm mb-5 max-w-md mx-auto leading-relaxed">
+                    Nenhuma fonte respondeu. Isto <strong className="text-brand-text">não</strong> significa
                     que não existem imóveis nesse recorte — significa que não conseguimos consultar os portais.
                   </p>
-                  <div className="inline-block text-left bg-mrv-surface-2/50 border border-mrv-border rounded-card px-5 py-4">
-                    <p className="text-mrv-text-muted text-xs font-semibold uppercase tracking-wider mb-2">Fontes com erro</p>
+                  <div className="inline-block text-left bg-brand-surface-2/50 border border-brand-border rounded-card px-5 py-4">
+                    <p className="text-brand-text-muted text-xs font-semibold uppercase tracking-wider mb-2">Fontes com erro</p>
                     <p className="text-red-300 text-sm">{fontesErro.map(LABEL_PORTAL).join(' · ') || '—'}</p>
                   </div>
                   <div className="mt-5">
                     <button
                       type="button"
                       onClick={handleAtualizar}
-                      className="flex items-center gap-1.5 mx-auto text-xs font-semibold text-mrv-orange border border-mrv-orange/40 px-4 py-2 rounded-card hover:bg-mrv-orange hover:text-white transition-colors"
+                      className="flex items-center gap-1.5 mx-auto text-xs font-semibold text-brand-accent border border-brand-accent/40 px-4 py-2 rounded-card hover:bg-brand-accent hover:text-white transition-colors"
                     >
                       <RefreshCw size={13} />
                       Tentar novamente
@@ -292,45 +287,45 @@ export default function App() {
                   </div>
                 </div>
               ) : (
-              <div className="bg-mrv-surface border border-mrv-border rounded-panel p-16 text-center">
+              <div className="bg-brand-surface border border-brand-border rounded-panel p-16 text-center">
                 {/* Ícone de radar estático */}
                 <div className="relative w-20 h-20 mx-auto mb-6">
-                  <div className="absolute inset-0 rounded-full border-2 border-mrv-border" />
-                  <div className="absolute inset-3 rounded-full border border-mrv-border/60" />
-                  <div className="absolute inset-6 rounded-full border border-mrv-border/40" />
+                  <div className="absolute inset-0 rounded-full border-2 border-brand-border" />
+                  <div className="absolute inset-3 rounded-full border border-brand-border/60" />
+                  <div className="absolute inset-6 rounded-full border border-brand-border/40" />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-mrv-text-dim" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-brand-text-dim" />
                   </div>
                   {/* Linha de varredura */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-px h-1/2 bg-gradient-to-b from-mrv-text-dim to-transparent origin-bottom" style={{ transform: 'rotate(-45deg)', transformOrigin: 'bottom center' }} />
+                    <div className="w-px h-1/2 bg-gradient-to-b from-brand-text-dim to-transparent origin-bottom" style={{ transform: 'rotate(-45deg)', transformOrigin: 'bottom center' }} />
                   </div>
                 </div>
-                <p className="text-mrv-text font-semibold text-base mb-1">Nenhum resultado no radar</p>
-                <p className="text-mrv-text-muted text-sm mb-5">
+                <p className="text-brand-text font-semibold text-base mb-1">Nenhum resultado no radar</p>
+                <p className="text-brand-text-muted text-sm mb-5">
                   Não encontramos empreendimentos com esses filtros.
                 </p>
-                <div className="inline-flex flex-col gap-2 text-left bg-mrv-surface-2/50 border border-mrv-border rounded-card px-5 py-4">
-                  <p className="text-mrv-text-muted text-xs font-semibold uppercase tracking-wider mb-1">Sugestões</p>
-                  <p className="text-mrv-text-muted text-sm">· Amplie a faixa de preço (±20%)</p>
-                  <p className="text-mrv-text-muted text-sm">· Remova o filtro de tipologia</p>
-                  <p className="text-mrv-text-muted text-sm">· Verifique a grafia da cidade</p>
+                <div className="inline-flex flex-col gap-2 text-left bg-brand-surface-2/50 border border-brand-border rounded-card px-5 py-4">
+                  <p className="text-brand-text-muted text-xs font-semibold uppercase tracking-wider mb-1">Sugestões</p>
+                  <p className="text-brand-text-muted text-sm">· Amplie a faixa de preço (±20%)</p>
+                  <p className="text-brand-text-muted text-sm">· Remova o filtro de tipologia</p>
+                  <p className="text-brand-text-muted text-sm">· Verifique a grafia da cidade</p>
                 </div>
               </div>
               )
             ) : (
               <>
                 {resultado.do_cache && (
-                  <div className="flex items-center justify-between gap-3 bg-mrv-surface border border-mrv-border rounded-card px-4 py-3 mb-4 motion-safe:animate-fade-up">
-                    <p className="text-sm text-mrv-text-muted">
-                      <span className="font-semibold text-mrv-orange">Cache ativo.</span>{' '}
+                  <div className="flex items-center justify-between gap-3 bg-brand-surface border border-brand-border rounded-card px-4 py-3 mb-4 motion-safe:animate-fade-up">
+                    <p className="text-sm text-brand-text-muted">
+                      <span className="font-semibold text-brand-accent">Cache ativo.</span>{' '}
                       Dados coletados recentemente. Atualize para nova varredura.
                     </p>
                     <button
                       type="button"
                       onClick={handleAtualizar}
                       disabled={loading}
-                      className="flex items-center gap-1.5 text-xs font-semibold text-mrv-orange border border-mrv-orange/40 px-3 py-1.5 rounded-card hover:bg-mrv-orange hover:text-white transition-colors whitespace-nowrap disabled:opacity-40"
+                      className="flex items-center gap-1.5 text-xs font-semibold text-brand-accent border border-brand-accent/40 px-3 py-1.5 rounded-card hover:bg-brand-accent hover:text-white transition-colors whitespace-nowrap disabled:opacity-40"
                     >
                       <RefreshCw size={13} />
                       Atualizar
@@ -372,7 +367,7 @@ export default function App() {
                   <FunilColeta diagnostico={resultado.diagnostico} exibidos={resultado.total} />
                 )}
 
-                <KpiBar dados={resultado} onEditarMRV={() => setMostrarFormMRV(true)} />
+                <KpiBar dados={resultado} onEditarRef={() => setMostrarFormRef(true)} />
 
                 <ComparativoBairros
                   dados={resultado.por_bairro ?? []}
@@ -409,11 +404,11 @@ export default function App() {
                 <div className="mb-3 mt-6 flex items-center justify-between gap-3 flex-wrap">
                   <div className="flex items-center gap-3 flex-wrap">
                     {/* Anúncio ≠ empreendimento: um prédio pode ter vários anúncios. */}
-                    <h2 className="text-[11px] font-bold text-mrv-text-dim uppercase tracking-[0.1em]">
+                    <h2 className="text-[11px] font-bold text-brand-text-dim uppercase tracking-[0.1em]">
                       {resultado.total} anúncio{resultado.total !== 1 ? 's' : ''}
                       {' · '}{contagemNivel.mesmo_predio} prédio{contagemNivel.mesmo_predio !== 1 ? 's' : ''} com 2+ anúncios
                     </h2>
-                    <div role="tablist" aria-label="Ver por" className="flex border border-mrv-border rounded-card overflow-hidden text-[11px]">
+                    <div role="tablist" aria-label="Ver por" className="flex border border-brand-border rounded-card overflow-hidden text-[11px]">
                       {(['anuncios', 'empreendimentos'] as const).map(v => (
                         <button
                           key={v}
@@ -422,8 +417,8 @@ export default function App() {
                           aria-selected={vista === v}
                           onClick={() => setVista(v)}
                           className={`px-2.5 py-1 font-semibold transition-colors ${vista === v
-                            ? 'bg-mrv-green text-white'
-                            : 'text-mrv-text-muted hover:text-mrv-text'}`}
+                            ? 'bg-brand-primary text-white'
+                            : 'text-brand-text-muted hover:text-brand-text'}`}
                         >
                           {v === 'anuncios' ? 'Anúncios' : 'Empreendimentos'}
                         </button>
@@ -465,14 +460,14 @@ export default function App() {
                           aria-selected={abaNivel === nv}
                           onClick={() => setAbaNivel(nv)}
                           className={`text-[11px] font-semibold px-3 py-1.5 rounded-card border transition-colors ${abaNivel === nv
-                            ? 'bg-mrv-green text-white border-mrv-green'
-                            : 'text-mrv-text-muted border-mrv-border hover:text-mrv-text'}`}
+                            ? 'bg-brand-primary text-white border-brand-primary'
+                            : 'text-brand-text-muted border-brand-border hover:text-brand-text'}`}
                         >
                           {NIVEL_INFO[nv].rotulo} ({contagemNivel[nv]})
                         </button>
                       ))}
                     </div>
-                    <p className="text-[11px] text-mrv-text-dim mb-2">
+                    <p className="text-[11px] text-brand-text-dim mb-2">
                       {NIVEL_INFO[abaNivel].explicacao}
                       {abaNivel === 'mesmo_predio' && (
                         <> Só VivaReal, ZAP e ChavesNaMão publicam o número — anúncios da OLX não entram nesta aba
@@ -480,7 +475,7 @@ export default function App() {
                       )}
                     </p>
                     {gruposOrdenados.length === 0 ? (
-                      <p className="text-sm text-mrv-text-muted bg-mrv-surface border border-mrv-border rounded-card px-4 py-6 text-center">
+                      <p className="text-sm text-brand-text-muted bg-brand-surface border border-brand-border rounded-card px-4 py-6 text-center">
                         Nenhum grupo deste tipo nesta busca. Use “Procurar empreendimento” para buscar no histórico.
                       </p>
                     ) : (
@@ -521,12 +516,12 @@ export default function App() {
           <div className="text-center py-28">
             {/* Radar animado */}
             <div className="relative w-24 h-24 mx-auto mb-7">
-              <div className="absolute inset-0 rounded-full border border-mrv-border" />
-              <div className="absolute inset-4 rounded-full border border-mrv-border/60" />
-              <div className="absolute inset-8 rounded-full border border-mrv-border/40" />
+              <div className="absolute inset-0 rounded-full border border-brand-border" />
+              <div className="absolute inset-4 rounded-full border border-brand-border/60" />
+              <div className="absolute inset-8 rounded-full border border-brand-border/40" />
               {/* Ponto central */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-2 h-2 rounded-full bg-mrv-orange shadow-[0_0_8px_2px_rgba(243,146,0,0.4)]" />
+                <div className="w-2 h-2 rounded-full bg-brand-accent shadow-[0_0_8px_2px_rgba(139,92,246,0.4)]" />
               </div>
               {/* Varredura rotativa */}
               <div className="absolute inset-0 rounded-full overflow-hidden motion-safe:animate-radar-spin">
@@ -534,7 +529,7 @@ export default function App() {
                   className="absolute bottom-1/2 left-1/2 w-px origin-bottom"
                   style={{
                     height: 'calc(50% - 2px)',
-                    background: 'linear-gradient(to top, rgba(11,90,66,0.8), transparent)',
+                    background: 'linear-gradient(to top, rgba(79,70,229,0.8), transparent)',
                     transform: 'translateX(-50%)',
                   }}
                 />
@@ -543,22 +538,22 @@ export default function App() {
               <div
                 className="absolute inset-0 rounded-full motion-safe:animate-radar-spin"
                 style={{
-                  background: 'conic-gradient(from 0deg, rgba(11,90,66,0.15) 0deg, transparent 60deg)',
+                  background: 'conic-gradient(from 0deg, rgba(79,70,229,0.15) 0deg, transparent 60deg)',
                 }}
               />
             </div>
-            <p className="text-mrv-text font-semibold text-base tracking-tight">
+            <p className="text-brand-text font-semibold text-base tracking-tight">
               Radar aguardando busca
             </p>
-            <p className="text-mrv-text-muted text-sm mt-1.5 max-w-xs mx-auto leading-relaxed">
+            <p className="text-brand-text-muted text-sm mt-1.5 max-w-xs mx-auto leading-relaxed">
               Configure os filtros acima e inicie a varredura de mercado
             </p>
           </div>
         )}
       </main>
 
-      <footer className="text-center text-[10px] text-mrv-text-dim tracking-widest uppercase py-5 border-t border-mrv-border bg-mrv-surface">
-        PriceRadar v2.0 · MRV Engenharia
+      <footer className="text-center text-[10px] text-brand-text-dim tracking-widest uppercase py-5 border-t border-brand-border bg-brand-surface">
+        PriceRadar v2.0
       </footer>
 
       {/* Modais / Painéis. Ficam montados sempre que há uma cidade de
@@ -585,12 +580,12 @@ export default function App() {
       )}
 
       {ultimaBusca && (
-        <ReferencialMRVForm
-          isOpen={mostrarFormMRV}
+        <ReferencialForm
+          isOpen={mostrarFormRef}
           cidade={ultimaBusca.cidade}
           quartos={ultimaBusca.quartos}
-          onSalvo={handleMRVSalvo}
-          onFechar={() => setMostrarFormMRV(false)}
+          onSalvo={handleRefSalvo}
+          onFechar={() => setMostrarFormRef(false)}
         />
       )}
     </div>

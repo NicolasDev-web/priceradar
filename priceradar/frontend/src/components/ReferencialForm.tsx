@@ -1,6 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { cadastrarReferencialMRV } from '../api/client'
+import { cadastrarReferencial } from '../api/client'
 import { useDelayedUnmount } from '../hooks/useDelayedUnmount'
 
 // Precisa bater com a duração de `modal-out`/`backdrop-out` no
@@ -20,7 +20,7 @@ function formatarMilhar(valor: string): string {
   return nums.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 }
 
-export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar }: Props) {
+export function ReferencialForm({ isOpen, cidade, quartos, onSalvo, onFechar }: Props) {
   const [produto, setProduto] = useState('')
   const [precoM2, setPrecoM2] = useState('')
   const [salvando, setSalvando] = useState(false)
@@ -43,7 +43,7 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
     if (!preco || preco <= 0) { setErro('Informe um preço/m² válido.'); return }
     setSalvando(true)
     try {
-      await cadastrarReferencialMRV({ cidade, produto, preco_m2: preco, quartos })
+      await cadastrarReferencial({ cidade, produto, preco_m2: preco, quartos })
       onSalvo()
     } catch {
       setErro('Erro ao salvar. Tente novamente.')
@@ -53,10 +53,10 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
   }
 
   const inputCls =
-    'w-full bg-mrv-base border border-mrv-border rounded-card px-4 py-2.5 text-sm text-mrv-text placeholder-mrv-text-dim ' +
-    'focus:outline-none focus:border-mrv-green focus:ring-1 focus:ring-mrv-green/30 transition-all'
+    'w-full bg-brand-base border border-brand-border rounded-card px-4 py-2.5 text-sm text-brand-text placeholder-brand-text-dim ' +
+    'focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary/30 transition-all'
 
-  const labelCls = 'block text-[10px] font-semibold text-mrv-text-dim mb-1.5 uppercase tracking-[0.1em]'
+  const labelCls = 'block text-[10px] font-semibold text-brand-text-dim mb-1.5 uppercase tracking-[0.1em]'
 
   if (!mounted) return null
 
@@ -67,22 +67,22 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
       }`}
     >
       <div
-        className={`bg-mrv-surface border border-mrv-border rounded-panel w-full max-w-md shadow-card-hover ${
+        className={`bg-brand-surface border border-brand-border rounded-panel w-full max-w-md shadow-card-hover ${
           isOpen ? 'motion-safe:animate-modal-in' : 'motion-safe:animate-modal-out'
         }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-mrv-border">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-brand-border">
           <div>
-            <h2 className="font-bold text-mrv-text text-sm tracking-tight">Referencial MRV</h2>
-            <p className="text-[10px] text-mrv-text-muted mt-0.5 tracking-wide">
+            <h2 className="font-bold text-brand-text text-sm tracking-tight">Preço de referência</h2>
+            <p className="text-[10px] text-brand-text-muted mt-0.5 tracking-wide">
               {cidade}{quartos ? ` · ${quartos} quartos` : ''}
             </p>
           </div>
           <button
             type="button"
             onClick={onFechar}
-            className="text-mrv-text-dim hover:text-mrv-text transition-colors p-1 rounded hover:bg-mrv-surface-2"
+            className="text-brand-text-dim hover:text-brand-text transition-colors p-1 rounded hover:bg-brand-surface-2"
           >
             <X size={16} />
           </button>
@@ -90,12 +90,12 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
 
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           <div>
-            <label className={labelCls}>Nome do produto MRV</label>
+            <label className={labelCls}>Nome do produto de referência</label>
             <input
               type="text"
               value={produto}
               onChange={e => setProduto(e.target.value)}
-              placeholder="Ex: MRV Parque Atlântico"
+              placeholder="Ex: Residencial Parque Atlântico"
               required
               className={inputCls}
             />
@@ -103,7 +103,7 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
           <div>
             <label className={labelCls}>Preço/m² de referência</label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-mrv-text-dim text-xs font-semibold select-none">R$</span>
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-text-dim text-xs font-semibold select-none">R$</span>
               <input
                 type="text"
                 value={precoM2}
@@ -125,14 +125,14 @@ export function ReferencialMRVForm({ isOpen, cidade, quartos, onSalvo, onFechar 
             <button
               type="button"
               onClick={onFechar}
-              className="flex-1 border border-mrv-border text-mrv-text-muted font-semibold px-4 py-2.5 rounded-card text-sm hover:bg-mrv-surface-2 transition-colors"
+              className="flex-1 border border-brand-border text-brand-text-muted font-semibold px-4 py-2.5 rounded-card text-sm hover:bg-brand-surface-2 transition-colors"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={salvando}
-              className="flex-1 bg-mrv-orange hover:bg-mrv-orange-dark disabled:opacity-40 text-white font-semibold px-4 py-2.5 rounded-card text-sm transition-colors"
+              className="flex-1 bg-brand-accent hover:bg-brand-accent-dark disabled:opacity-40 text-white font-semibold px-4 py-2.5 rounded-card text-sm transition-colors"
             >
               {salvando ? 'Salvando...' : 'Salvar referencial'}
             </button>

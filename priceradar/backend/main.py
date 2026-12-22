@@ -46,10 +46,10 @@ from repositories.busca_repo import (
     salvar_busca,
 )
 from repositories.empreendimento_repo import (
-    get_referencial_mrv,
+    get_referencial,
     observacoes_por_periodo,
     preco_m2_historico,
-    upsert_referencial_mrv,
+    upsert_referencial,
 )
 from services import jobs
 from services.bairros import listar_bairros
@@ -141,11 +141,11 @@ async def _buscar_com_cache(
     """Cache → coleta → gravação. Compartilhado com a coleta direcionada da
     busca por empreendimento, para as duas terem o mesmo cache e o mesmo histórico."""
     logger.info(f"Busca: {request.cidade} R${request.preco_min}–{request.preco_max} q={request.quartos} forcar={forcar}")
-    preco_m2_mrv = await get_referencial_mrv(db, request.cidade, request.quartos)
+    preco_m2_ref = await get_referencial(db, request.cidade, request.quartos)
 
     # Cache: reaproveita uma busca idêntica recente, a menos que forcar=true
     if not forcar:
-        cache = await buscar_cache_recente(db, request, CACHE_MINUTOS, preco_m2_mrv)
+        cache = await buscar_cache_recente(db, request, CACHE_MINUTOS, preco_m2_ref)
         if cache is not None:
             logger.info(f"Cache HIT: {cache.total} resultados reaproveitados")
             cache.do_cache = True
@@ -154,7 +154,7 @@ async def _buscar_com_cache(
             comparar_com_anterior(cache, await buscar_anterior(db, request, pular=1))
             return cache
 
-    resultado = await executar_busca(request, preco_m2_mrv, job_id=job_id)
+    resultado = await executar_busca(request, preco_m2_ref, job_id=job_id)
     # Antes de gravar: senão a "anterior" seria esta mesma busca.
     comparar_com_anterior(resultado, await buscar_anterior(db, request))
     await salvar_busca(db, request, resultado)
@@ -362,9 +362,9 @@ async def deletar_historico(busca_id: str, db: AsyncSession = Depends(get_db)):
     return {"ok": ok}
 
 
-# ── Referencial MRV ────────────────────────────────────────────────────────────
+# ── Preço de referência ────────────────────────────────────────────────────────────
 
-@app.post("/api/mrv/referencial")
+@app.post("/api/referencial")
 async def cadastrar_referencial(
     cidade: str,
     produto: str,
@@ -372,18 +372,18 @@ async def cadastrar_referencial(
     quartos: int | None = None,
     db: AsyncSession = Depends(get_db),
 ):
-    await upsert_referencial_mrv(db, cidade, produto, quartos, preco_m2)
+    await upsert_referencial(db, cidade, produto, quartos, preco_m2)
     return {"ok": True}
 
 
-@app.get("/api/mrv/referencial")
+@app.get("/api/referencial")
 async def consultar_referencial(
     cidade: str,
     quartos: int | None = None,
     db: AsyncSession = Depends(get_db),
 ):
-    preco = await get_referencial_mrv(db, cidade, quartos)
-    return {"cidade": cidade, "quartos": quartos, "preco_m2_mrv": preco}
+    preco = await get_referencial(db, cidade, quartos)
+    return {"cidade": cidade, "quartos": quartos, "preco_m2_ref": preco}
 
 
 # ── Frontend ───────────────────────────────────────────────────────────────────

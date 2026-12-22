@@ -1,4 +1,4 @@
-"""Identidade combinada: fixtures locais, limites e caso Parque Marista."""
+"""Identidade combinada: fixtures locais, limites e caso Parque Aurora."""
 import asyncio
 import sys
 from datetime import datetime
@@ -56,8 +56,8 @@ async def _gravar(db, itens):
 @pytest.mark.parametrize("portal", ["olx", "vivareal", "zapimoveis", "imovelweb", "chavesnamao"])
 def test_fixtures_dos_cinco_portais_extraem_identidade(portal):
     detalhe = extrair_detalhe((FIXTURES / f"{portal}.html").read_text(encoding="utf-8"), portal)
-    assert "Parque Marista" in (detalhe["nome_empreendimento"] or detalhe["nome_anuncio"])
-    assert "Conselheiro Tristão" in detalhe["endereco"]
+    assert "Parque Aurora" in (detalhe["nome_empreendimento"] or detalhe["nome_anuncio"])
+    assert "das Acácias" in detalhe["endereco"]
 
 
 @pytest.mark.parametrize("indice", range(4))
@@ -65,8 +65,8 @@ def test_fixtures_das_quatro_construtoras_nao_expoem_preco(indice):
     provedor = PROVEDORES[indice]
     html = (FIXTURES / f"{provedor.nome}.html").read_text(encoding="utf-8")
     ref = extrair_referencia_detalhe(html, provedor=provedor, url="https://oficial/item",
-                                    nome_listagem="Parque Marista", cidade="Fortaleza, CE")
-    assert ref["nome"] == "Parque Marista"
+                                    nome_listagem="Parque Aurora", cidade="Fortaleza, CE")
+    assert ref["nome"] == "Parque Aurora"
     assert ref["endereco"].endswith("60")
     assert "preco" not in ref and "preço" not in ref
 
@@ -82,24 +82,24 @@ def test_limite_de_detalhes_e_quatro_por_portal():
 
 
 def test_catalogo_nao_confunde_nome_curto_com_pagina_institucional():
-    alvo = "marista"
+    alvo = "aurora"
     assert not _nome_catalogo_compativel("+70 empreendimentos com subsídio e entrada facilitada", alvo)
     assert not _nome_catalogo_compativel("Mais", alvo)
-    assert _nome_catalogo_compativel("Parque Marista", alvo)
+    assert _nome_catalogo_compativel("Parque Aurora", alvo)
 
 
-def test_mrv_monta_rota_direta_do_empreendimento():
-    mrv = next(p for p in PROVEDORES if p.nome == "mrv")
-    assert _url_direta(mrv, "Fortaleza, CE", "Parque Marista")["url"] == (
-        "https://www.mrv.com.br/imoveis/ceara/fortaleza/apartamentos-parque-marista"
+def test_monta_rota_direta_do_empreendimento():
+    provedor = next(p for p in PROVEDORES if p.detalhe)
+    assert _url_direta(provedor, "Fortaleza, CE", "Parque Aurora")["url"] == (
+        "https://www.mrv.com.br/imoveis/ceara/fortaleza/apartamentos-parque-aurora"
     )
 
 
-def test_parque_marista_combina_nome_e_endereco(monkeypatch):
+def test_parque_aurora_combina_nome_e_endereco(monkeypatch):
     referencia = {
-        "nome": "Parque Marista", "aliases": [], "construtora": "MRV",
-        "endereco": "Rua Conselheiro Tristão, 60", "bairro": "Benfica",
-        "cidade": "Fortaleza", "fonte": "mrv", "url": "https://mrv.test/parque-marista",
+        "nome": "Parque Aurora", "aliases": [], "construtora": "Construtora Exemplo",
+        "endereco": "Rua das Acácias, 60", "bairro": "Benfica",
+        "cidade": "Fortaleza", "fonte": "catalogo", "url": "https://catalogo.test/parque-aurora",
     }
     async def ref_falsa(db, cidade, nome, diagnostico):
         return referencia
@@ -113,14 +113,14 @@ def test_parque_marista_combina_nome_e_endereco(monkeypatch):
 
     async def corpo(db):
         await _gravar(db, [
-            _emp("nome", 260_000, titulo="Apartamento no Parque Marista"),
-            _emp("endereco", 280_000, endereco="Rua Conselheiro Tristão, 60", portal="vivareal"),
-            _emp("numero-errado", 999_000, endereco="Rua Conselheiro Tristão, 600", portal="zap"),
-            _emp("outro-bairro", 888_000, titulo="Parque Marista", bairro="Aldeota"),
+            _emp("nome", 260_000, titulo="Apartamento no Parque Aurora"),
+            _emp("endereco", 280_000, endereco="Rua das Acácias, 60", portal="vivareal"),
+            _emp("numero-errado", 999_000, endereco="Rua das Acácias, 600", portal="zap"),
+            _emp("outro-bairro", 888_000, titulo="Parque Aurora", bairro="Aldeota"),
             _emp("so-bairro", 777_000, titulo="Apartamento 4 quartos", bairro="Benfica", portal="zap"),
         ])
         return await dossie.procurar_empreendimento(
-            db, "Fortaleza, CE", "Parque Marista", "Rua Conselheiro Tristão, 60",
+            db, "Fortaleza, CE", "Parque Aurora", "Rua das Acácias, 60",
             bairro="Benfica", aprofundar=True,
         )
     resposta = _com_banco(corpo)
@@ -136,9 +136,9 @@ def test_parque_marista_combina_nome_e_endereco(monkeypatch):
 
 def test_nome_e_rua_sem_numero_sao_corroborados_pela_referencia(monkeypatch):
     referencia = {
-        "nome": "Parque Marista", "aliases": [], "construtora": "MRV",
-        "endereco": "Rua Conselheiro Tristão, 60", "bairro": "Benfica",
-        "cidade": "Fortaleza", "fonte": "mrv", "url": "https://mrv.test/parque-marista",
+        "nome": "Parque Aurora", "aliases": [], "construtora": "Construtora Exemplo",
+        "endereco": "Rua das Acácias, 60", "bairro": "Benfica",
+        "cidade": "Fortaleza", "fonte": "catalogo", "url": "https://catalogo.test/parque-aurora",
     }
     async def ref_falsa(db, cidade, nome, diagnostico):
         return referencia
@@ -152,11 +152,11 @@ def test_nome_e_rua_sem_numero_sao_corroborados_pela_referencia(monkeypatch):
 
     async def corpo(db):
         await _gravar(db, [
-            _emp("so-nome", 260_000, titulo="Parque Marista", bairro=None),
-            _emp("so-rua", 280_000, endereco="Rua Conselheiro Tristão", bairro=None, portal="vivareal"),
+            _emp("so-nome", 260_000, titulo="Parque Aurora", bairro=None),
+            _emp("so-rua", 280_000, endereco="Rua das Acácias", bairro=None, portal="vivareal"),
         ])
         return await dossie.procurar_empreendimento(
-            db, "Fortaleza, CE", "Parque Marista", "Rua Conselheiro Tristão", aprofundar=True,
+            db, "Fortaleza, CE", "Parque Aurora", "Rua das Acácias", aprofundar=True,
         )
     resposta = _com_banco(corpo)
     assert {a["url_anuncio"] for a in resposta["anuncios"]} == {"so-nome", "so-rua"}
@@ -165,9 +165,9 @@ def test_nome_e_rua_sem_numero_sao_corroborados_pela_referencia(monkeypatch):
 
 def test_conflito_com_catalogo_preserva_endereco_informado_e_nao_promove(monkeypatch):
     referencia = {
-        "nome": "Parque Marista", "aliases": [], "construtora": "MRV",
+        "nome": "Parque Aurora", "aliases": [], "construtora": "Construtora Exemplo",
         "endereco": "Rua Oficial, 60", "bairro": "Benfica", "cidade": "Fortaleza",
-        "fonte": "mrv", "url": "https://mrv.test/parque-marista",
+        "fonte": "catalogo", "url": "https://catalogo.test/parque-aurora",
     }
     async def ref_falsa(db, cidade, nome, diagnostico):
         return referencia
@@ -180,9 +180,9 @@ def test_conflito_com_catalogo_preserva_endereco_informado_e_nao_promove(monkeyp
     monkeypatch.setattr(geocoding, "geocodificar", sem_geo)
 
     async def corpo(db):
-        await _gravar(db, [_emp("nome", 260_000, titulo="Parque Marista", bairro=None)])
+        await _gravar(db, [_emp("nome", 260_000, titulo="Parque Aurora", bairro=None)])
         return await dossie.procurar_empreendimento(
-            db, "Fortaleza, CE", "Parque Marista", "Rua Informada, 10", aprofundar=True,
+            db, "Fortaleza, CE", "Parque Aurora", "Rua Informada, 10", aprofundar=True,
         )
     resposta = _com_banco(corpo)
     assert resposta["alvo"]["endereco"] == "Rua Informada, 10"

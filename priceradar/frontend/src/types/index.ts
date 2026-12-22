@@ -28,8 +28,8 @@ export interface Empreendimento {
   preco: number
   area_m2: number
   preco_m2: number
-  preco_m2_mrv: number | null
-  variacao_mrv_pct: number | null
+  preco_m2_ref: number | null
+  variacao_ref_pct: number | null
   quartos: number | null
   banheiros: number | null
   vagas: number | null
@@ -94,7 +94,7 @@ export interface BuscaResponse {
   preco_m2_mediana: number
   preco_m2_min: number
   preco_m2_max: number
-  preco_m2_mrv: number | null
+  preco_m2_ref: number | null
   empreendimentos: Empreendimento[]
   tempo_coleta_segundos: number
   do_cache: boolean
@@ -304,17 +304,17 @@ export interface EvolucaoBairrosResponse {
   bairros: SerieBairro[]
 }
 
-export interface ReferencialMRVInput {
+export interface ReferencialInput {
   cidade: string
   produto: string
   preco_m2: number
   quartos: number | null
 }
 
-export interface ReferencialMRVResponse {
+export interface ReferencialResponse {
   cidade: string
   quartos: number | null
-  preco_m2_mrv: number | null
+  preco_m2_ref: number | null
 }
 
 export interface StatusPortal {
